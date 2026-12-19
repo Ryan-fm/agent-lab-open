@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "strength": {
+      "type": "string"
+    },
+    "correction": {
+      "type": "string"
+    },
+    "example": {
+      "type": "string"
+    },
+    "nextQuestion": {
+      "type": "string"
+    },
+    "accuracy": {
+      "type": "integer"
+    },
+    "reasoning": {
+      "type": "integer"
+    },
+    "application": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "strength",
+    "correction",
+    "example",
+    "nextQuestion",
+    "accuracy",
+    "reasoning",
+    "application"
+  ],
+  "additionalProperties": false
+}

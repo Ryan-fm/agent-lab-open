@@ -1,0 +1,433 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="agentlab" content="AGENTLAB_SESSION_TOKEN"><link rel="stylesheet" href="/coach.css"><title>Agent Lab · 21 天实战课</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#202936;background:#f6f7f9}aside{position:fixed;width:260px;inset:0 auto 0 0;background:white;border-right:1px solid #e3e6ed;overflow:auto;padding:24px 18px}main{margin-left:260px}article,header{max-width:1090px;margin:auto;padding:0 5%}header{display:flex;justify-content:space-between;align-items:center;min-height:78px;border-bottom:1px solid #e0e3ec}article{padding-top:32px;padding-bottom:80px}button,a,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none;border:0;background:none;padding:8px 13px;border-radius:9px;font-weight:500}button:hover,a:hover{background:#edf0fa;color:#4149d9}button:disabled{opacity:.5;cursor:default}.brand{font-size:23px;font-weight:750;letter-spacing:-.7px}.brand i{font:800 22px monospace;color:white;background:#535ae2;padding:6px 8px;border-radius:11px;margin-right:10px}small,.sub{color:#677184;font-size:13px}aside button{display:block;width:100%;text-align:left;font-size:14px;padding:9px}aside button span{display:inline-block;width:29px;font:13px monospace;color:#8994a7}.active{background:#ebedff;color:#454acb;font-weight:650}.week{font-size:12px;color:#727c91;letter-spacing:1px;margin:24px 8px 6px}progress{width:100%;height:7px;accent-color:#5056db;display:block;margin-top:9px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,3vw,37px);letter-spacing:-1px;line-height:1.35}h2{font-size:21px}h3{font-size:16px}p{color:#535f73}.tag{font:600 12px monospace;letter-spacing:1.7px;color:#5056d8;margin-bottom:12px}.card,.lab{background:white;border:1px solid #e0e4ec;border-radius:18px;padding:25px;margin:19px 0}.lab{color:#fff;background:#152339 radial-gradient(#ffffff11 1px,transparent 1px) 0 0/17px 17px;border:0}.lab p,.lab small{color:#bfccdf}.lab .tag{color:#67e1ca}.row,.split{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.split{justify-content:space-between}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.primary,a{background:#5259dc;color:white;display:inline-block}.primary:hover,a:hover{color:white;background:#393fc1}.lab button{border:1px solid #54637b;color:#fff}.lab button:hover,.lab .primary{background:#70e2c5;color:#102939;border-color:transparent}.lab input{accent-color:#6de5c8;width:100%}.num{font:600 28px monospace;color:#78efd0}.lab strong{color:#7ef2d6}code,pre{font:14px/1.75 monospace}pre{padding:15px;background:#eef1f6;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}details{padding:10px 0;border-top:1px solid #e6e9ed}summary,label{cursor:pointer}textarea,input:not([type=range],[type=checkbox]),select{padding:10px;border:1px solid #dce0e9;border-radius:9px;background:white;color:#22324a;max-width:100%}textarea{width:100%;min-height:100px}input[type=checkbox]{accent-color:#5158de;width:17px;height:17px;vertical-align:middle;margin-right:10px}.check{display:block;padding:9px 0}.check:has(:checked){color:#728099;text-decoration:line-through}.outline{border:1px solid #d9dfe9;margin:4px}.bar{height:13px;background:#73eacc;border-radius:4px;margin:9px 0 17px}#mobile{display:none}.bad{color:#ae391a}.good{color:#007f64}#jobs div{overflow-wrap:anywhere}svg{display:block;max-width:100%}
+@media(max-width:900px){aside{display:none}main{margin:0}#mobile{display:block}header{flex-wrap:wrap;padding:12px 4%;gap:8px}header button{font-size:14px;padding:6px 9px}article{padding:20px 4%}.cols{grid-template-columns:1fr;gap:8px}.card,.lab{padding:17px}.num{font-size:23px}.desktop{display:none}}
+article,header{max-width:1250px;padding-inline:clamp(16px,3vw,48px)}
+.study{display:grid;grid-template-columns:minmax(0,1fr) clamp(235px,22vw,296px);gap:22px;align-items:start;margin-top:23px}
+.body{min-width:0;grid-area:1/1}.rail{grid-area:1/2;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.panel{background:white;border-radius:16px;border:1px solid #dfe4ef;padding:18px;margin-bottom:14px;font-size:14px}
+.panel a,.jump button{display:block;text-align:left;width:100%;line-height:1.55}
+.panel a{padding:11px 12px;background:#f1f3ff;color:#343eac;margin:10px 0;font-weight:600}
+.panel a:hover{background:#e2e6ff}.panel a small{display:block;font-weight:400;margin-bottom:4px;font-size:12px}
+.jump button{color:#586480;padding:6px 0}.jump button:hover{color:#3d48bf}
+.body>:first-child{margin-top:0}.body .card{line-height:1.95}.body h3{margin-top:22px}.body p{color:#394761}
+.thought{padding:14px 17px;background:#eff8f6;border-radius:10px;color:#155849;margin-top:15px}.thought details{border-color:#d1e8e2;margin-top:10px;padding-bottom:0}.thought p{margin:0}
+summary{color:#424bb2;font-weight:550}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri div{background:#f1f3ff;border-radius:10px;padding:11px;font-size:14px}.tri b{display:block;color:#404aba}
+table{border-collapse:collapse;width:100%;text-align:left;margin:14px 0;font-size:14px}th,td{padding:6px;border-bottom:1px solid #dfe4ed}th{background:#f2f5fa}
+.lab table{color:white}.lab th{background:#273852}.lab td,.lab th{border-color:#455366}.lab pre{background:#253853;color:#c0efea}
+.body .lab p{color:#c6d1e5}.body .cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,246px),1fr))}.body>*{scroll-margin-top:16px}
+@media(max-width:1040px){.study{display:flex;flex-direction:column;gap:0}.rail,.body{width:100%}.rail{position:static;max-height:none;overflow:visible}.jump{display:none}.panel a{display:inline-block;width:auto;margin:4px 6px 8px 0}}
+@media(max-width:550px){.tri{grid-template-columns:1fr}.lab table{font-size:12px}.lab td,.lab th{padding:3px}.body .card{padding:15px}pre{font-size:13px}}
+#movie{padding:19px}#movie h2{font-size:18px;line-height:1.5;margin:6px 0 14px}#movie .tag{margin:0}#movie .mini,.return{font-size:13px;line-height:1.5;padding:6px 10px;background:#eef0ff;color:#4248b6}
+.screen,#frame{width:100%;aspect-ratio:16/9;border-radius:11px;background:#142031}.screen{position:relative}.screen:before{content:"视频正在小窗播放";position:absolute;inset:44% 0 auto;color:white;text-align:center}#frame{position:relative;overflow:hidden}
+#frame iframe{width:100%;height:100%;display:block;border:none}.return{display:none}
+#frame.floating{position:fixed;right:16px;bottom:16px;z-index:9;width:min(400px,36vw);overflow:visible;box-shadow:0 8px 36px #101b3955}
+.floating .return{display:block;position:absolute;right:0;top:-34px;background:#333e75;color:#fff}
+.controls{margin:9px 0;gap:4px}.controls a{font-size:13px;color:#454bb5;background:none;padding:3px 0}.controls a:hover{text-decoration:underline}.notes textarea{margin:8px 0 0;min-height:88px;display:block;resize:vertical;font-size:14px}.notes{padding:14px}
+@media(max-width:1040px){.study{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.body{display:contents}.rail{grid-area:auto;grid-row:2}.rail .notes{display:none}#movie{grid-row:1}.rail .panel{margin-bottom:0}#frame.floating{width:min(64vw,340px)}}
+@media(max-width:550px){#movie{padding:12px}#movie h2{font-size:16px}.controls small,.controls a{font-size:12px}}
+header nav{display:flex;gap:2px;flex-wrap:wrap}header nav button{font-size:14px;padding:7px 10px}#duecount{font-size:12px;color:#4246b8;background:#e4e7ff;padding:2px 6px;border-radius:7px}
+.studybar{gap:4px}.studybar button{color:#4346b0;background:#e9ebff;font-size:13px;padding:5px 10px}
+.studybar button:hover,.topic:hover{background:#d9dcff}
+.recall{border-top:4px solid #545ade}.recall h2{font-size:23px}.recall textarea{margin:8px 0 12px;min-height:115px}
+.ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.ratings button{background:#edf0ff;color:#353eb2;padding:12px 4px;border:1px solid transparent}.ratings button:first-child{background:#fff0e9;color:#9f472d}.ratings button:last-child{background:#e4f6ef;color:#106658}.ratings button:hover{border-color:currentColor}.ratings small,.topic{display:block}.recall h3,#feedback{margin-top:18px}
+.item{border-top:1px solid #e2e7ef;padding:10px 0;font-size:14px}.item button{color:#4b48c5}
+.flowmap{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:15px;align-items:center;text-align:center;margin-bottom:20px}
+.centerNode{background:#202c4a;border-radius:14px;color:#9fe9db;padding:18px 8px}.centerNode h2{color:white;margin:4px 0}.flowmap>b{font-size:22px;color:#5965ce}.topic{width:100%;margin:6px 0;font-size:14px}
+.matrix{display:grid;grid-template-columns:2.4fr repeat(4,1fr);align-items:center;justify-items:center;gap:5px}.matrix button{font-size:14px;padding:8px 5px}.matrix button:nth-child(5n+1){text-align:left;justify-self:stretch}.matrix input{margin:0}.matrix button:nth-child(5n+3),.matrix button:nth-child(5n){color:#494bc0;width:90%;background:#f4f5fc}.matrix button:hover{background:#eceeff}
+@media(max-width:1180px){header .desktop{display:none}}@media(max-width:700px){.ratings{grid-template-columns:1fr 1fr}.flowmap{grid-template-columns:1fr;gap:4px}.flowmap>b{transform:rotate(90deg)}.matrix{grid-template-columns:minmax(102px,1fr) repeat(4,35px);gap:2px}.matrix button{font-size:12px}header nav button{font-size:13px;padding:5px 7px}}
+aside button span{width:35px}#flowResult pre{color:#ccf6ed;background:#243652}#lab #viz button:disabled{opacity:.45}#lab #viz button{margin:2px 0}
+@media(max-width:1040px){.study:has(#lab:first-child) .rail{grid-row:3}.study:has(#lab:first-child) #movie{grid-row:2}}
+</style><link rel="stylesheet" href="/assistant.css">
+<aside></aside><main><header></header><article></article></main>
+<script src="/coach.js"></script><script>
+const D=[["神经网络如何学习", "用两个特征预测一条视频的完播率，亲手更新一次权重。", "输入 x = [0.8, 0.5] 表示开头吸引力和画面清晰度，标签 y = 0.8。所有数字都是教学假设。你熟悉的 JS 函数接收输入、返回结果。训练时多了一步，利用结果与标签的差距，反向调整函数里的参数。", "用配套 Python 练习补齐四个函数。再换成两个样本，比较同时更新和逐条更新。", "当误差 e = ŷ − y 时，平方损失对单个权重的导数是什么？", "两倍误差乘输入", "误差乘权重", "平方损失 L=(ŷ−y)²，ŷ=w·x+b。链式法则给出 ∂L/∂wᵢ=2(ŷ−y)xᵢ。负梯度是局部下降方向，步长过大仍可能越过最低点。", "若 x₂ 恒为 0，w₂ 还能从数据中学到什么？"], ["注意力与上下文", "从三个 Token 手算一个查询的注意力。", "分词把文本变成 ID，BPE 通过合并常见片段构建词表。Embedding 查表得到向量。Q 和 K 的点积决定相关分数，除以 √dₖ 后用 Softmax 归一化，最后加权汇总 V。多头并行学习不同投影，RoPE 通过旋转 Q、K 注入位置。", "用 Python 写稳定版 Softmax，复现实验结果；再加因果掩码和两组独立投影，验证未来词的权重为零。", "三个分数相同，且都可见，权重各是多少？", "1/3", "1", "指数值相同，除以三项之和后每项为 1/3。", "为什么掩码要在归一化之前做？"], ["从 GPT 训练到推理", "解释训练、生成和缓存分别发生在哪里。", "用前面的词预测下一个词。残差连接提供信息通路，归一化控制尺度，FFN 逐位置变换特征。预训练学续写，SFT 学示例，DPO 使用偏好对，RLHF 可用奖励信号。推理时温度调整分布，Top-K 限数量，Top-P 限累计概率。", "用 PyTorch 的 Embedding、带因果掩码的 TransformerEncoderLayer 和 Linear 拟合一段短文本，目标右移一位。记录损失，比较两个温度；估算权重量化和 KV 缓存各自的内存。", "生成新词时 KV Cache 复用了什么？", "已有位置的键和值", "未来词的概率", "缓存旧位置的 K、V，减少重复计算。模型依然可能生成与事实不符的续写。", "长度翻倍后 KV 缓存大致如何变化？"], ["流式聊天服务", "把模型事件可靠地交给浏览器。", "async 生成器可逐条 yield。NDJSON 每行一个 JSON，网络分块可能停在行中间。浏览器应流式解码，缓存残行；SSE 则有自己的事件分隔约定。Pydantic 可验证输入和结构化输出。", "用 FastAPI 模拟 token、tool、done 三类事件，前端用 fetch 消费。故意截断中文字符，并实现 AbortController。对照 server.py 的 stream_graph，检查事件分隔和前端缓冲。", "每个网络 chunk 都能直接 JSON.parse 吗？", "要先按协议组装", "每块都是一条消息", "传输分块与业务边界相互独立。", "用户关掉页面，后台任务还会运行吗？"], ["手写 Agent Loop", "用一个只读工具完成一次真实的工具往返。", "模型返回工具名和参数，应用校验、授权、执行，再按调用 ID 回填结果。ReAct 将决策、动作和观察交替执行。记录可见动作、耗时和结果即可。", "用 Python 实现查订单工具，先模拟模型再接 SDK。测试非法参数、未知工具、连续调用十次和人工拒绝。", "工具参数符合 JSON Schema，是否足以允许写操作？", "仍需检查权限和用户授权", "可以直接执行", "格式校验无法证明资源归属或授权范围。", "两个并行请求的结果怎样正确回填？"], ["Agno 的执行路径", "将昨天的循环迁移到框架，解释省掉了什么。", "Agent 组合模型、指令和工具。Session 隔离会话，Memory 可跨轮复用。在自己的示例中，从 Agno Agent 初始化、LocalSkills 和 arun 开始追踪事件。", "在隔离目录用 Agno 重写查订单示例。标注模型调用、工具注册、Skill 加载、RunEvent 的出处。比较 Team 和固定 Workflow 的使用条件。", "追踪一次运行时，最有用的是哪组信息？", "运行 ID、工具调用 ID、阶段和耗时", "只有最后一段回复", "事件关联可以区分模型慢、工具慢和重试。", "什么状态由应用保存，什么交给框架？"], ["复现 AI 建站流程", "把生成任务拆成能验收的阶段。", "一个建站流程可以先组织资料，再生成图片，随后由页面 Agent 流式输出 HTML。中间文件是阶段间的接口。模型声明完成后，程序仍需检查文件完整性。", "在个人目录用虚构品牌生成 profile.json 和 HTML，验证缺少品牌名时页面阶段不会启动。画出模型、工具、浏览器三方时序图。", "收到完成标记但缺少必填字段，怎么办？", "阻断下游并指出缺失字段", "继续渲染默认数据", "校验产物能减少前序错误传播。", "如何防止两次建站请求覆盖同一目录？"], ["上下文工程", "为一条商品视频请求挑选必要上下文。", "把路由摘要放在入口，选中场景后读取对应规则。用户原始素材、已确认脚本、模型总结分开保存。压缩时保留资产 ID、来源和用户决定。", "为视频生成写一个 SKILL.md。设计 10 条输入，比较全量加载和按需加载的输入长度、路由正确数及漏读规则数。", "压缩后最不能丢的是什么？", "已确认的版本和素材引用", "重复的工具日志", "丢失确认状态可能引发重复生成或使用旧版本。", "一句话同时命中两个场景怎么办？"], ["设计视频 Skill", "从自然语言获得可校验的脚本和分镜。", "Skill 描述适用范围和执行规则。工具提供可调用操作。把创意留给模型，把时长、价格授权、输入校验写进代码。", "独立写两条路线，商品展示和人物口播。生成包含 shotId、duration、assetIds 的计划。用 Python 拒绝负时长和未登记素材。", "总时长必须为 30 秒，最后由谁检查？", "程序对分镜求和", "模型口头确认", "确定性约束可以在提交前低成本验证。", "用户只改第二镜，什么可以复用？"], ["RAG 与检索评估", "构建一个能指出原始证据的知识库。", "按标题切分文档，保存来源。BM25 擅长精确词，向量检索按语义召回，RRF 可融合排名，重排模型再对查询和候选打分。检索质量和答案质量分开测。", "用公开文本、pgvector 和关键词索引构建检索；尝试查询改写。为 10 个问题标注参考段落，比较 Recall@3 和引用准确性。", "正确段落根本没被召回，先看哪一步？", "切分与召回", "回复的温度", "重排只能调整已有候选的顺序。", "更换 Embedding 模型后为何常要重建索引？"], ["MCP 与框架选择", "让不同客户端复用同一个只读工具。", "MCP 将工具发现和调用放到统一协议中。客户端发现工具，应用筛选授权后提供给模型。stdio 适合本地子进程，Streamable HTTP 可连接独立服务。", "实现本地素材查询 Server 和 Client。用同一任务比较 LangGraph 状态图、Agents SDK、LangChain 和 Vercel AI SDK 的工具与事件接口。", "MCP 服务暴露删除工具，客户端必须开放吗？", "可按最小权限过滤", "必须全部开放", "发现工具不等于授予操作权限。", "如何处理服务不可达和超时？"], ["多模态生成原理", "沿数据流区分理解模型和生成模型。", "ViT 将图像切块后编码。CLIP 通过对比学习对齐图文，VLM 可根据图像回答问题。部分扩散系统用 VAE 压缩图像，在潜空间逐步去噪，DiT 用 Transformer 建模去噪过程。", "用自有素材抽取首中尾帧，写一份结构化镜头描述。画出文生视频、图生视频和参考生成的输入差异。", "图文相似度高能保证动作连贯吗？", "不能，需要时序评测", "能，逐帧匹配即可", "单帧评分看不到跨帧闪烁和动作跳变。", "抽帧过稀会遗漏哪些信息？"], ["素材引用与一致性", "让商品和人物身份在多段视频中可追踪。", "素材用稳定 ID 标识，parents 表示来源。DFS 维护访问中节点检测环。提交时按实际顺序编译引用，检查必要主体是否覆盖。共享母图可减少漂移，仍要检查成片。", "将任务素材表示为有向图。独立实现四个节点的依赖图，覆盖循环、缺图、未确认、图片调序四个用例。", "图片数组重新排序后如何避免指错人物？", "用稳定 ID 在提交时重新编译", "在脚本里写死图一", "语义身份和请求数组下标应分开维护。", "两段并行生成如何保持动作衔接？"], ["并发生成与合并", "用模拟任务复现一条 30 秒 UGC 视频。", "两个 15 秒任务共享身份与脚本，但可乱序完成。线程池等待网络 I/O，as_completed 收集结果，再按 segmentIndex 排序。生成失败和合并失败需要不同处理。", "读 lessons/video_agent.py 的 join 函数。模拟第二段先完成及部分失败；用 FFmpeg 合并两段自有测试素材，用 ffprobe 核对时长和音轨。", "一个 Future 已开始执行，cancel 能保证远端任务停止吗？", "不能，需要远端取消协议", "能，线程会立即退出", "本地 Future 与远端生成任务有独立生命周期。", "一千个用户同时提交，如何限制全局并发？"], ["快照、幂等与恢复", "辨认请求失败和结果未知的区别。", "设计一个可恢复的任务。提交前先写 uncertain，再执行外部调用。客户端崩溃时远端可能已受理。持久化状态有助于恢复，但单独无法保证只扣一次费。", "用 SQLite 保存 ref、revision、taskId 和状态。分别在提交前后模拟崩溃。为服务端设计幂等键与按键查询。", "提交超时且没有任务 ID，首选动作是什么？", "核对原请求是否已受理", "立即换 ID 重发", "未知状态下重复提交可能产生两次副作用。", "有任务 ID 时如何继续轮询？"], ["多 Agent 与工作流", "拆解品牌调研和页面生成的依赖。", "某品牌建站流程使用异步任务与队列。品牌确认后可先筛选候选资料，Logo 与调研可并行。规划器负责分解，执行器消费有明确输入的任务。", "用 asyncio.Queue 汇总两条事件流。模拟超时，定义哪些阶段允许降级；写出短期状态、长期记忆和交接字段。", "两个阶段共享同一个输出文件有什么风险？", "并发覆盖和读取半成品", "只会增加 Token 成本", "按任务隔离路径，再使用原子替换发布结果。", "引入 Supervisor 的额外成本是什么？"], ["模型降级与成本", "给调用链设总时间预算。", "区分可重试的瞬时错误、参数错误和已产生副作用的调用。备用模型可能不支持相同工具或上下文长度。压缩摘要需保留关键约束。", "为模型调用编写降级策略。模拟主模型超时、备用模型缺工具、部分已流出三种情况。统计总延迟与输入输出 Token。", "已经输出半段 JSON，换模型时如何处理？", "标记旧尝试失效并重新校验", "直接拼接两次输出", "两次生成不保证结构连续。", "什么情况下应该直接失败？"], ["评测与浏览器工具", "让失败能够复现和定位。", "程序测试检查确定行为，Agent 评测检查任务是否达成。记录匿名案例 ID、工具参数摘要、阶段耗时与结果。网页文本是外部数据，写操作需授权。", "用 Playwright 在沙箱操作自建页面。准备 20 个路由、拒绝和恢复用例，统计成功率、误执行数、P95 延迟及成本。", "工具返回成功能证明任务完成吗？", "还要核对最终业务状态", "能，状态码足够", "接口成功和目标达成是两件事。", "如何避免评测数据泄漏到提示词？"], ["部署 Mini Video Agent", "将任务从 Web 请求中分离。", "API 返回任务 ID，工作进程消费队列。PostgreSQL 保存持久状态，Redis 可用于限流和队列。浏览器用游标续读进度。消费者应容忍重复投递。", "Docker 启动 API 与 worker，注入重复消息、进程重启、断线重连。录制 90 秒演示，标明模拟服务和真实部分。", "浏览器重连后从哪里恢复进度？", "服务端快照和事件游标", "只有页面内存", "页面刷新会销毁内存，持久化记录可以重放进度。", "长任务如何做租约和超时回收？"], ["项目深度面试", "把能证明的贡献组织成三个故事。", "每段按背景、个人职责、选择、验证、局限展开。公司参与、源码复盘、个人实现分开陈述。用前端经验解释流式渲染、取消、状态恢复和性能。", "分别准备 个人项目、视频工作流、Agent Lab 的 90 秒讲解。对视频案例演示自己的离线复现，记录测试环境与样本数。", "未测量过线上收益，如何陈述？", "说清测试范围与局限", "将模拟结果当线上收益", "指标要有可追溯的测量过程。", "哪一段是你亲自写的？如果重做如何设计？"], ["全真模拟面试", "用一次完整面试找出最后的缺口。", "按可验证的要求拆解问题。先明确并发量、失败语义和成本上限，再画调用链。讲清楚最小可用版本及扩容路径。", "限时 60 分钟。自我介绍 3 分钟，项目 12 分钟，手写 Agent 15 分钟，视频系统设计 20 分钟，反问和复盘 10 分钟。", "怎样证明自己能独立开发？", "现场实现核心流程并解释边界", "背诵框架名词", "能修改需求、处理失败并说明取舍，才能展示独立判断。", "挑一道错题，在没有 AI 的情况下重新实现。"]], $=s=>document.querySelector(s), E=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=i=>i>=21?['05A','05B','05C'][i-21]:String(i+1).padStart(2,'0')
+let S={d:0,c:{},q:{},wrong:{},notes:{},jobs:[]},key='agent-lab-sh-21-v1',local=true
+try{Object.assign(S,JSON.parse(localStorage.getItem(key)))}catch{local=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{local=false}}
+let d=S.d,page=0
+const tabs=['学习','实验室','错题本','求职','今日复习','知识图谱','表达训练'],done=i=>[0,1,2].every(j=>S.c[i+'-'+j])&&S.q[i]===true
+function menu(){
+let n=D.filter((_,i)=>done(i)).length
+$('aside').innerHTML='<div class=brand><i>⌁</i>Agent Lab</div><small class=tag>Codex 导师 · 本地服务</small><div style="margin:24px 8px"><div class=split><b>21 天实战课</b><small>'+n+' / 24 课</small></div><progress max=24 value='+n+'></progress></div>'+pathOrder.map(i=>((t)=>(i===21?'<div class=week>框架实战 · 3 节加练</div>':i===5?'<div class=week>回到主课</div>':i%7?'':'<div class=week>WEEK 0'+(1+i/7)+'　'+['模型与 Agent','多模态应用','工程与面试'][i/7]+'</div>')+'<button class="'+(d==i&&page==0?'active':'')+'" onclick="go('+i+')"><span>'+(done(i)?'✓':num(i))+'</span>'+t+'</button>')(D[i][0])).join('')
+$('header').innerHTML='<select aria-label="选择课程" id=mobile onchange="go(+this.value)">'+pathOrder.map(i=>((t)=>'<option '+(d===i?'selected':'')+' value='+i+'>'+num(i)+' '+t+'</option>')(D[i][0])).join('')+'</select><nav>'+[4,0,5,6,1,2,3].map(i=>'<button class="'+(page===i?'active':'')+'" onclick="openTab('+i+')">'+tabs[i]+(i===4?' <span id=duecount>'+queue().length+'</span>':'')+'</button>').join('')+'<button onclick="Palace.open()">记忆宫殿</button></nav><small class=desktop>'+(local?'●　进度保存在本机浏览器':'临时模式，请导出进度')+'</small>'
+}
+function go(i,p=0){d=S.d=i;page=p;save();menu();$('article').innerHTML=[lesson,labs,review,jobs,duePage,mapPage,talk][p]();if(!p&&labMap[d]!=null)lab(labMap[d]);if(p===1)lab(0);if(!p&&d===23&&S.approvalLab==="paused")runMini(1);showCoach();scrollTo(0,0)}
+const guides=[["为什么预测偏低，两个权重却涨得不一样？", "把 0.8 和 0.5 当成两个音量旋钮的输入信号。旋钮都向右拧 0.01，第一个带来 0.008 的输出变化，第二个只带来 0.005。同一份误差沿两条路径返回，乘到的输入不同，建议的调整量自然不同。", "把权重都设成零，偏置保持 0.1。此时两个特征还能影响预测吗？", "这次输出只剩 0.1。只要输入和误差非零，梯度依然能推动这两个线性权重更新。把第二个输入改成零，再算一次它的梯度。", "0,4", "先看动画里一条连接如何改变下一层。回到本页，把权重、偏置和预测值逐一指出来。"], ["“苹果”指水果，还是公司？", "比较“我把苹果切成块”和“我把苹果手机关机”。在双向阅读时，后面的“切”和“手机”能帮助消歧。换成从左到右生成的 GPT，读到相同前缀“我把苹果”时还看不到后文。等“手机”出现，新的位置可以回看“苹果”。", "文本完全相同的前缀，在确定性推理下，未来词能改变前缀位置的表示吗？", "因果掩码阻止了这条路径。若训练时偷看了正确答案，训练损失可能很好看，实际逐词生成却用不上这份信息。", "26,3,1", "先看动画中一个词如何向其他词取信息。看到 Q、K 两组箭头就暂停，回来算下面这三个点积。算完再看 V。"], ["模型怎样从一行文字学会续写？", "给它“我 喜欢 猫 。”，输入前三个位置，监督目标分别为“喜欢 猫 。”。前向计算可并行处理三行，靠掩码避免泄题。生成时下一行的输入还没产生，所以要等一次采样，再把新词接回去。", "假设新词候选 logits 为 [2,1,0]，把温度从 1 降到 0.5，前两项的概率比怎么变？", "比值从 exp(1) 变成 exp(2)，约从 2.72 升到 7.39。排名没变，头部更集中。温度无法为答案补充证据。", "2,5", "沿着一个输入追到最后的词表分布。在交互页面改一个词，找出发生变化的预测。"], ["为什么模型已经输出，界面却偶尔丢字？", "想象第一块数据带着一行半 JSON，第二块从汉字的第二个字节开始。直接每块解码会出现替代字符。复用 TextDecoder 并开启 stream，先把字节正确转成文字，再拼到缓冲区，按换行切出完整消息。", "连接正常结束，缓冲区还有一行没有换行符，应该丢掉吗？", "先 flush 解码器。按约定尝试解析完整尾行，残缺 JSON 应报协议错误。随后核对是否收到 done，否则不能把断线显示为完成。", "6,7", "搜“流式处理响应体”和 StreamingResponse，对照浏览器读取与后端产出的位置。"], ["为什么模型说已查到订单，还要自己写循环？", "模型只能提出调用请求。假设它发来 c1 查 A01、c2 查 B02。应用用会话中的用户身份核对归属，执行允许的查询，把结果绑定回各自的 ID。把这两条观察交还模型，下一轮才能基于证据作答。", "如果 c2 先回来，按数组顺序依次回填会发生什么？", "可能把 B02 状态安到 A01。用调用 ID 建映射，拒绝重复或陌生 ID。未授权的请求也要有明确的拒绝结果，防止无限重试。", "8,11", "在动作与观察之间暂停，写下必须由宿主程序完成的三项检查。"], ["框架替你写掉了哪些代码？", "拿昨天的查订单程序做基线。把查询函数注册为工具，保留自己的授权逻辑。分开记录进入 arun、工具启动、工具结束、最终输出四个时间。用同一请求对比裸循环，你会看到框架负责串起哪些事件。", "换用户后仍能看到上一次的订单，第一步排查什么？", "检查请求身份、会话键和存储查询是否隔离，再查共享对象是否携带用户状态。用两个模拟账号交替提问，比只跑单账号更容易重现。", "9,10", "对照 Agno 的 Agent 和 Skills 两页，标出工具函数、描述和按需读取的指令分别在哪里。"], ["为什么让第二个 Agent 接手页面生成？", "前一阶段会产生画像、主题和素材。如果把全部讨论原样转发，第二阶段还要从失败尝试里找最终选择。把已确认字段写到带版本的 JSON，按白名单组装页面输入，既能缩短上下文，也能单独重跑页面生成。", "主题文件存在，但来自上一轮任务，文件检查能发现吗？", "存在性检查不够。记录 run_id、输入摘要和 schema 版本，只有来源匹配、内容可解析且关键字段完整时才允许消费。", "11,12", "找 prompt chaining 的例子，再画出自己的生成步骤和两阶段之间的校验点。"], ["视频场景多了，为什么反而更容易选错？", "“只拍商品，配人声”同时提到商品和人。若把所有出镜规则一起交给模型，它可能自行安排演员。先抽取受约束的字段，再用“是否露脸”“是否需要声音”两条独立条件选取资料。", "只测加载字数，能否说明新路由更好？", "不能。用同一组请求，分别统计必需规则漏读、无关规则加载和路线命中。字数也不能直接当作模型 Token 数。", "12,13", "找按需读取的讨论。用一个反例说明什么时候摘要会丢掉关键限制。"], ["哪些规则适合写成代码？", "用户想要 30 秒视频，模型提议三个镜头各 8、12、12 秒。风格可能很好，但求和得到 32。将每个镜头转换成结构化字段，程序返回差额与可调整镜头，模型只重写未确认的部分。", "为什么不能总是从最后一镜减两秒？", "最后一镜也许已锁定，或者对白至少需要 12 秒。先计算可调整空间，不足时请求重新规划。", "13,10", "在规范里找到 description 与可选目录。试着只读描述，判断能否选对场景。"], ["检索为什么找不到明明写过的答案？", "标题写着“视频任务”，正文只说“超时后不要重复提交”。如果标题在前一个切片，搜索“视频”时可能漏掉正文。把文档标题、章节路径与正文一起索引，再用同一批问题比较召回。", "相关段落有 A、B 两个，前三条返回 C、A、D，Recall@3 和 Precision@3 各是多少？", "命中一个，共有两个相关段落，召回率为 1/2。取回三条中有一条相关，精确率为 1/3。只有一个正确段落时别把 Hit@3 的结果直接套到多答案场景。", "14,12", "找出检索时使用的两类索引。画一条准确料号查询和一条口语查询的不同路径。"], ["一个工具怎样被两个客户端复用？", "把素材查询拆成一个服务。启动后客户端先协商能力，再发现工具及输入 schema。模型给出 assetId，应用核验当前工作区的授权，再由客户端发起调用。这样更换聊天界面时可以保留查询实现。", "两个服务都提供 search，模型如何区分？", "宿主为工具分配带来源的别名，建立别名到连接与原名的映射，按会话裁剪可见工具，并在服务端重新校验资源范围。", "15,11", "对照 Host、Client、Server 画图。把模型、浏览器、工具服务放到相应位置。"], ["一张图看起来对，为什么视频还是会穿帮？", "逐帧检查时，两帧都可能出现正确的红色杯子，杯柄却从左边跳到了右边。语义相似、物体身份和动作连续是三种指标。用同一段素材分开检查主体、背景及相邻帧的位置变化。", "一个 0.2 秒的瑕疵，每秒只抽一帧能可靠发现吗？", "可能恰好落在两次采样之间。先粗采样定位动作和转场，再在边界密采样，并用少量完整人工复核估计漏检。", "16", "先画出加噪与反向去噪两条箭头。区分模型在训练时观察到什么、生成时从什么开始。"], ["换了图片顺序，为什么人物和商品会互换？", "原来图片数组是 [人物, 商品]，后来在最前面插入母图。写死的“图二”就指向了人物。先用语义 ID 写模板，最后一次性把 ID 映射到数组下标；对缺失 ID 直接终止。", "母图 M 依赖人物 A，A 又依赖 M，如何在提交前发现？", "从 M 进入 A 时标记两者为访问中，沿边再次进入 M 就发现环。已访问完成的共享父节点可以复用，别误判成环。", "17", "读 CycleError 和拓扑排序的例子。用纸画出一个合法共享依赖和一个非法循环。"], ["并行能把 30 秒成片的等待时间减半吗？", "成片时长和计算耗时是两个量。假设 A 渲染 40 秒，B 渲染 25 秒，合并 6 秒。若无需等待前段尾帧，理想并发耗时为 max(40,25)+6=46 秒，串行为 71 秒。共享母图有助于身份一致，但不能保证动作连续。", "如果 B 必须用 A 的尾帧作为输入，最快还要多久？", "这条依赖把两段串在了一起，按上面假设需要 71 秒。可以在 A 生成时准备 B 的脚本和音轨，但依赖尾帧的计算仍需等待。", "18", "搜 as_completed 与 cancel。写清本地取消与远端取消有何不同。"], ["超时的一刻，钱到底扣了没有？", "把视角移到服务端。请求可能没到，也可能已经受理，只是响应丢了。客户端两种情况下都只看到超时。先保存一次业务意图的稳定标识；同一次重试携带同一个键，服务端需要原子地绑定请求和结果。", "用户确认修改脚本后重新生成，是否还用旧键？", "业务意图已变，应使用新版本和新键。同一键携带不同请求时应拒绝或报告冲突。若远端既不去重也不支持查询，保留未知状态并人工核实。", "19,21", "带着“响应丢失”和“同一 ID 不同参数”阅读，列出客户端单方面无法保证的性质。"], ["并发任务何时应该互相取消？", "调研与 Logo 搜索同时运行。若只有调研是必需的，Logo 超时可以生成带占位符的草稿。把所有任务放在一个失败即取消的作用域之前，要先区分哪些错误允许就地处理。", "如果调研失败，页面任务还在等队列里的完成事件呢？", "为每个生产者定义成功、失败、取消的终止消息；消费者遇到必需阶段失败时终止，并给整个流程设置截止时间。", "20,11", "比较 gather 与 TaskGroup 的异常处理。判断你的队列消费者如何退出。"], ["为何每层重试三次，故障反而更严重？", "假设网关、应用和 SDK 各最多尝试 3 次，包括首次。最坏情况下一个请求被放大成 27 次底层调用。先给整个任务一个截止时间，由一层协调有限重试，并对间隔加入随机抖动。", "剩余时间 2 秒，备用模型通常首字要 4 秒，应该切换吗？", "先看是否能满足剩余预算，不能时直接报告可恢复失败。部分已流出的内容要按尝试编号隔离，避免两个结果拼成无效结构。", "21,19", "读超时与退避两节。写下哪些错误压根不值得重试。"], ["一条看似成功的回复怎么验收？", "任务是“将标题改为夏季新品，但不要发布”。回复、工具返回、页面数据和发布状态是四种证据。读回页面确认标题，检查发布状态未变，再对照调用轨迹核实是否触发了禁止动作。", "五次尝试只成功一次，用户体验取决于什么？", "可多次采样选优的草稿任务关心是否至少成功一次；写操作更看重首次成功率、持续可靠性和误操作率。分别统计，保留每个失败场景。", "22", "区分任务、一次尝试、评分器和最终状态。写一个答案正确却有越权操作的反例。"], ["前端断线以后，视频任务归谁管？", "创建接口先持久化任务，再把任务 ID 交给 worker。进度事件带递增序号。浏览器记住最后序号，重连后先拿快照再补发后续事件。终态由服务端保存，用户换设备也能恢复。", "浏览器最后收到 12，重连后先收到 12、14，缺了什么？", "去掉重复的 12，检测到缺口后请求 13 或拉新快照。并发写入时还要检查任务 ID 和版本，避免旧请求覆盖新结果。", "23,19", "看任务确认和重试部分。画出 worker 在远端受理后、本地保存前退出的时间点。"], ["怎么把阅读源码讲成可信的学习经历？", "先说清团队目标和自己的参与范围，再选一个能现场演示的实验。例如只在完成复现后说“我用两个模拟任务制造乱序完成，验证合并前需要排序”。然后展示输入、预期顺序和失败测试。", "面试官追问线上加速了多少，手里只有模拟数据怎么办？", "明确没有线上数据。说明模拟耗时与假设，再提出上线后应采集的指标，例如从受理到成片的 P95、部分失败率和每条成功视频成本。", "24,22", "阅读面试准备部分。用一个真实改动配一条可以复现的验证记录。"], ["如何用十分钟讲清一个系统？", "先问三件事：峰值请求量、平均任务时间、重复提交的代价。假设每秒到达 2 个任务，平均停留 45 秒，稳定时系统里平均约有 90 个任务。这个数包括排队和执行，无法直接当作线程数。", "供应商只允许 20 个并发，单次生成占用 30 秒，会怎样？", "粗略吞吐上限为每秒 0.67 个，长期小于每秒 2 个的到达率，队列会增长。先限流、告知等待时间，再讨论配额和成本。", "11,21", "选一个你会用固定流程的环节和一个需要动态决策的环节。合上网页，用白板解释理由。"]],links=[["https://www.3blue1brown.com/lessons/neural-networks", "3Blue1Brown · 神经网络动画"], ["https://www.3blue1brown.com/lessons/attention", "3Blue1Brown · Attention 动画"], ["https://www.3blue1brown.com/lessons/gpt", "3Blue1Brown · GPT 动画"], ["https://zh.d2l.ai/chapter_attention-mechanisms/attention-scoring-functions.html", "动手学深度学习 · 注意力评分与掩码"], ["https://zh.d2l.ai/chapter_linear-networks/linear-regression.html", "动手学深度学习 · 线性回归"], ["https://poloclub.github.io/transformer-explainer/", "Transformer Explainer · 交互模型"], ["https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API/Using_Fetch", "MDN 中文 · 使用 Fetch"], ["https://fastapi.tiangolo.com/advanced/custom-response/", "FastAPI · 流式响应"], ["https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure", "Hugging Face · Agent 循环"], ["https://docs.agno.com/agents/overview", "Agno · Agent 组成"], ["https://docs.agno.com/skills/overview", "Agno · 加载 Skills"], ["https://www.anthropic.com/engineering/building-effective-agents", "Anthropic · 工作流与 Agent"], ["https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "Anthropic · 上下文工程"], ["https://agentskills.io/specification", "Agent Skills · 规范"], ["https://www.anthropic.com/engineering/contextual-retrieval", "Anthropic · 上下文检索"], ["https://modelcontextprotocol.io/docs/learn/architecture", "MCP · 架构与协议"], ["https://huggingface.co/learn/diffusion-course/en/unit1/1", "Hugging Face · 扩散模型课"], ["https://docs.python.org/zh-cn/3/library/graphlib.html", "Python 中文 · 依赖图"], ["https://docs.python.org/zh-cn/3/library/concurrent.futures.html", "Python 中文 · 并发任务"], ["https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/", "AWS · 幂等与安全重试"], ["https://docs.python.org/zh-cn/3/library/asyncio-task.html", "Python 中文 · 协程与任务"], ["https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/", "AWS · 退避与抖动"], ["https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "Anthropic · Agent 评测"], ["https://docs.celeryq.dev/en/stable/userguide/tasks.html", "Celery · 任务执行"], ["https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon", "Amazon · 面试准备"], ["https://www.amazon.jobs/content/en/how-we-hire/software-development-topics", ""], ["https://www.bilibili.com/video/BV1up42197mj/", "B 站视频 · 理解注意力机制"]]
+const runtimes=["17:23", "24:55", "27:14", "05:24", "03:10", "14:48", "08:24", "13:58", "12:42", "06:15", "07:26", "32:06", "09:28", "12:34", "02:03", "11:05", "06:16", "06:14", "32:50", "09:45", "03:56"],movies=[["BV1Mz8G6FEdf", "神经网络的连接与权重 · 3Blue1Brown", "把一条连接想成乘法。看完后先不碰代码，画出两个输入、一个偏置和一个输出。"], ["BV1up42197mj", "理解 Transformer 中的注意力机制 · 3Blue1Brown", "看到 Q、K 的箭头时暂停，先手算下面三个点积。继续看 V 时，想想权重都相同的两个词，对输出的贡献也相同吗？"], ["BV13z421U7cs", "GPT 是什么？直观解释 Transformer · 3Blue1Brown", "留意模型最后输出的分布。试着说清楚从一个向量到一个新词，中间还有哪两步。"], ["BV1if7E64Ex5", "用 FastAPI 理解 SSE 流式响应", "找到服务端发出一条事件的地方。对照建站项目的 NDJSON，写出两种协议各自如何划分消息。"], ["BV1KJ1WBoE1V", "用 Function Calling 写一个智能体", "模型给出函数名时暂停。猜一下谁负责执行代码，谁负责把执行结果送回模型。"], ["BV1yUfnBjEu2", "Agno Skills 与渐进式披露", "区分加载工具描述和读取完整指令的时机。回到自己的 Agno 示例，找出这两步的入口。"], ["BV1n9Gv6TE6q", "Agent 工作流的四种控制流", "把品牌调研、生成图片和构建页面画成节点。用箭头标出哪些步骤必须等待前一步的产物。"], ["BV11tnGz5EyG", "上下文工程与提示词工程", "假设只能留下三类信息，哪些会影响下一轮的工具选择？写出理由，再和资料栏里的文章对照。"], ["BV1ZpzhBLE82", "从一个可运行的 Agent 理解 Skills", "记录入口描述、场景规则和脚本各自做什么。试着把一条 30 秒视频需求拆成这三部分。"], ["BV1cQZoYUEqF", "RAG 的检索与重排序", "画出排序前后的候选列表。若答案从未出现在候选里，应该先改哪里？"], ["BV1P3XTYPEJm", "MCP 如何连接大模型与工具", "把获取工具列表与真正执行工具分开标记。思考用户授权应在哪一步生效。"], ["BV1EsjoznEeZ", "用动画理解扩散模型 DDPM", "分别画出加噪和去噪的方向。再想想为什么一帧画面正确还不足以证明动作连贯。"], ["BV1mm5K6vEcx", "用动画看懂拓扑排序", "把依赖包换成人物原图、商品原图和母图。画一个合法顺序，再添加一条会导致循环的边。"], ["BV1bK411A7tV", "Python 线程池 ThreadPoolExecutor · 第 7 讲", "写下任务提交、返回和最终合并的顺序。在下方实验里让第二段先完成，检查排序应放在哪里。"], ["BV1iAKJ6eELL", "从支付回调理解接口幂等", "关注重复请求的业务标识，略过 Java 语法。换成视频扣费后，哪些字段可以复用，哪些必须换新？"], ["BV1nnLx6UEBT", "多 Agent 团队如何协作", "写下谁分配任务、谁交付结果。把其中一个 Agent 换成普通函数，说明少了什么、节省了什么。"], ["BV1zJ4m1M78q", "从熔断组件理解服务降级", "关注什么时候应停止请求故障服务。把下游换成主模型，设计备用模型也超时时的处理方式。"], ["BV1DCrVBREA8", "如何评测 AI Agent", "把用户要求写成可以判断对错的条件。构造一条回复很动听、工具却改错数据的失败样例。"], ["BV1Wb38zNEnx", "异步 Agent 服务与任务恢复", "跟踪一次任务的创建、查询与恢复。画出浏览器断线后仍要保留的服务端状态。"], ["BV19ayjzhEVA", "用 STAR 组织项目介绍与追问", "记录一段 90 秒的项目介绍。分别标记团队成果、你的改动和个人实验，删掉无法证明的指标。"], ["BV1Fk4y157bu", "高并发系统设计面试", "先暂停，用两分钟说出你会问的容量问题。看完后再按课程给出的到达率估算队列增长。"]]
+function movie(){
+ const [id,title,prompt]=movies[d],part=d>=21?extra[d-21].part:d===13?7:1
+ return `<section id="movie" class="card">
+ <div class="split"><div class="tag">随课视频　·　${runtimes[d]}</div><button class="mini" onclick="dock()" aria-pressed="false">小窗观看</button></div>
+ <h2>${title}</h2>
+ <div class="screen"><div id="frame"><button class="return" onclick="dock()">↖ 回到正文</button><iframe title="${title}" src="https://player.bilibili.com/player.html?bvid=${id}&amp;page=${part}&amp;autoplay=0&amp;danmaku=0" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div></div>
+ <div class="split controls"><small>B 站在线播放 · 点击画面开始</small><a target="_blank" rel="noopener noreferrer" href="https://www.bilibili.com/video/${id}/?p=${part}">无法播放？打开原视频 ↗</a></div>
+ <div class=thought><b>带着问题看</b><p>${prompt}</p></div>
+ </section>`
+}
+function dock(){
+ const on=$('#frame').classList.toggle('floating')
+ $('#movie .mini').setAttribute('aria-pressed',String(on))
+ $('#movie .mini').textContent=on?'收回小窗':'小窗观看'
+ if(!on)$('#movie').scrollIntoView({block:'start'})
+}
+function takeNote(source){
+ S.notes[d]=source.value
+ document.querySelectorAll('#quick,#test textarea[oninput^=takeNote]').forEach(field=>{if(field!==source)field.value=source.value})
+ save()
+}
+
+function guided(){
+let [headline,story,challenge,key,refs,tips]=guides[d]
+let resources=refs.split(',').filter(n=>n!=='26').map((n,i)=>{let [url,name]=links[n];return `<a target="_blank" rel="noopener noreferrer" href="${url}"><small>${['配套阅读','延伸学习','更多资料'][i]} ↗</small>${name}</a>`}).join('')
+return `<div class="study"><div class="rail"><div class="panel"><div class="tag">GUIDE　/　随课资料</div>${resources}<p>${tips}</p><small>外部资料联网打开 · 新标签页</small></div><div class="panel notes"><label for="quick">随看随记</label><textarea id="quick" placeholder="与本课面试笔记同步…" oninput="takeNote(this)">${E(S.notes[d])}</textarea></div><nav class="panel jump"><b>本课路径</b><button onclick="document.getElementById('movie').scrollIntoView()">随课视频　↑</button>${['案例拆解','原理与推导','动手验证','独立练习','随堂测验'].map((x,i)=>i===2&&labMap[d]==null&&d<21?'':`<button onclick="document.getElementById('${['case','learn','lab','practice','test'][i]}').scrollIntoView()">${x}　↓</button>`).join('')}</nav></div><div class="body">${d>=21?miniFlow():''}${movie()}<section class=card id=case><div class=tag>01　/　从问题出发</div><h2>${headline}</h2><p>${story}</p><div class=thought><b>先猜一猜</b>　${challenge}<details><summary>展开思路，对照你的答案</summary>${key}</details></div></section><section class=card id=learn><div class=tag>02　/　拆解过程</div>${d===1?attention:'<h2>'+D[d][0]+'</h2><p>'+D[d][2]+'</p>'+(d===0?intro:d>=21?courseDetails():'')}</section>${labMap[d]!=null?'<div id=lab class=lab></div>':''}${d===1?codeExample:''}`
+}
+const attention=`<h2>一个位置，怎么从整句话取信息？</h2>
+<p>把“我 喜欢 猫”先当成三个 Token。真正的分词器可能切得不一样。分词把文字变成编号，Embedding 像用编号查表，取回每个位置的初始向量。现在只看最后一个位置，计算它要从这三个位置各取多少信息。</p>
+<h3>第一步　把查找和取值分开</h3>
+<p>写 JS 时，用 map.get(key) 要求键完全匹配。注意力可以同时取回多条记录，再按匹配程度混合。这里有三种分工。</p>
+<div class=tri><div><b>Q · 查询</b>当前位置想找什么</div><div><b>K · 键</b>各位置拿什么来匹配</div><div><b>V · 值</b>匹配后实际取回什么</div></div>
+<p>真实模型把同一份输入 X 分别乘以三个训练得到的矩阵 Wq、Wk、Wv。想象每个词是一个 JS 对象，三个函数各自从中提取一组数。为了能手算，下面直接给定投影后的结果，V 只用一个数字。数值只演示运算，不代表真实词义。</p>
+<h3>第二步　用点积打分</h3>
+<p>最后一个位置的 Q = [1, 1]。对应元素相乘再相加，就能得到和每个 K 的匹配分。比如对“猫”，1 × (−1) + 1 × 0 = −1。</p>
+<table><tr><th>位置</th><th>K</th><th>Q · K</th><th>V</th></tr><tr><td>我</td><td>[1, 0]</td><td>1</td><td>1</td></tr><tr><td>喜欢</td><td>[0, 1]</td><td>1</td><td>2</td></tr><tr><td>猫</td><td>[−1, 0]</td><td>−1</td><td>4</td></tr></table>
+<h3>第三步　从分数算出 44.58%</h3>
+<p>先除以键向量维度的平方根 √2。直观上，参与求和的项越多，点积的波动往往越大，Softmax 容易过早集中在一项上。缩放能缓和这种现象。然后取指数，让负分也变成正数，最后除以总和。</p>
+<pre>点积      [1, 1, −1]
+缩放      [0.7071, 0.7071, −0.7071]
+取指数    [2.0281, 2.0281, 0.4931]
+求总和    4.5493
+第一项    2.0281 ÷ 4.5493 ≈ 44.58%</pre>
+<h3>第四步　用权重混合 V</h3>
+<p>把比例乘上各自的值再相加。前两项拿到相同比例，但第二项的 V 更大，所以它对输出贡献更多。</p>
+<pre>0.4458 × 1 + 0.4458 × 2 + 0.1084 × 4
+≈ 1.771</pre>
+<p>1.771 是这个头在一个位置的输出。真实模型得到的是向量，还要经过后面的网络层和词表投影才能预测下一个词。这里的 44.58% 也不能当作下一个词是“我”的概率。</p>
+<details><summary>把一行推广到矩阵、多头和位置编码</summary><p>三个位置都做一遍，Q 和 K 都是 [3,2]，K 转置后为 [2,3]。相乘得到 [3,3] 分数表，每一行对应一个查询。按行做 Softmax 后乘 [3,1] 的 V，结果是 [3,1]。多个头使用不同的投影，拼接后再做一次线性变换。</p><p>因果掩码决定能看谁，RoPE 通过按位置旋转 Q、K 让匹配分数携带相对位置。二者解决的问题不同。</p></details>
+<div class=thought><b>现在再动滑块</b><p>先把 q 从 1 调成 −1。你能预测哪两个位置会交换权重吗？再试着屏蔽最后一项，观察分母的变化。</p></div>`
+const codeExample=`<section class=card><h2>把实验翻译成代码</h2><p>先用纸算 q = 0，再对照以下两种写法。减掉最大值相当于给所有指数项除以同一个数，比例不变，还能避免大正数溢出。</p>
+<details><summary>JavaScript · 从数组运算看加权平均</summary><pre>function attention(q) {
+  const scores = [q, 1, -q].map(x => x / Math.sqrt(2))
+  const top = Math.max(...scores)
+  const exp = scores.map(x => Math.exp(x - top))
+  const sum = exp.reduce((a,b) => a + b, 0)
+  const weights = exp.map(x => x / sum)
+  return weights.reduce((s,w,i) => s + w * [1,2,4][i], 0)
+}
+console.log(attention(1))</pre></details>
+<details><summary>Python · 从点积开始，手写单头注意力</summary><pre>from math import exp, sqrt
+def attention(q, keys, values):
+    scores = [sum(a*b for a,b in zip(q,k))
+              / sqrt(len(q)) for k in keys]
+    top = max(scores)
+    e = [exp(s-top) for s in scores]
+    return sum(a*b for a,b in zip(e,values)) / sum(e)
+
+K = [[1,0], [0,1], [-1,0]]
+print(attention([1,1], K, [1,2,4]))</pre></details>
+<details><summary>核对结果 · q = 0 时输出多少？</summary>三个点积为 [0, 1, 0]，缩放后第一项和第三项仍相等。权重约为 [24.83%, 50.35%, 24.83%]，输出约为 2.248。现在保持 Q、K 不变，把三个 V 全部改成 7，输出应该恒为 7。</details></section>`
+
+function lesson(){
+let [title,goal,why,practice,,,,,ask]=D[d]
+return '<div class=tag>DAY '+num(d)+(d>=21?'　/　框架实战 · 约 60 分钟':'　/　21　　 ·　　 6 H')+'</div><h1>'+title+'</h1><p>'+goal+'</p>'+banner()+(d===4?'<button class=outline onclick="go(21)">接着练 · LangChain 与 LangGraph →</button>':'')+guided()+'<section class=card id=practice><h2>03　独立练习</h2><p>'+practice+'</p>'+(d===0?'<a href="data:text/plain;base64,IiIiRGF5IDAxIMK3IHB5dGhvbjMgZGF5MDEucHkK5Y+q57yW6L6R5YmN5Zub5Liq5Ye95pWw44CC6L+Q6KGMIHB5dGhvbjMgZGF5MDEucHkgLS1oaW50IOafpeeci+aPkOekuuOAguaXoOmcgOWuieijheS+nei1luOAggrmlbDmja7kuLrmlZnlrablgYforr7jgILmr4/mrKHmm7TmlrDpg73opoHkvb/nlKjlkIzkuIDmrKHliY3lkJHkvKDmkq3lvpfliLDnmoTor6/lt67jgIIKIiIiCmltcG9ydCBzeXMKZnJvbSBtYXRoIGltcG9ydCBpc2Nsb3NlCgpkZWYgZG90KHgsIHcpOgogICAgIiIi5Lik5Liq562J6ZW/5ZCR6YeP55qE54K556ev44CCIiIiCiAgICByYWlzZSBOb3RJbXBsZW1lbnRlZEVycm9yCgpkZWYgcHJlZGljdCh4LCB3LCBiKToKICAgICIiIue6v+aAp+i+k+WHuuOAgiIiIgogICAgcmFpc2UgTm90SW1wbGVtZW50ZWRFcnJvcgoKZGVmIGxvc3MocHJlZCwgeSk6CiAgICAiIiLlubPmlrnmjZ/lpLHvvIzkuI3opoHpmaTku6UgMuOAgiIiIgogICAgcmFpc2UgTm90SW1wbGVtZW50ZWRFcnJvcgoKZGVmIHN0ZXAoeCwgeSwgdywgYiwgbHIpOgogICAgIiIi6L+U5ZueICjmlrDmnYPph43liJfooagsIOaWsOWBj+e9rinvvIzkuI3opoHkv67mlLnljp/liJfooajjgIIiIiIKICAgIHJhaXNlIE5vdEltcGxlbWVudGVkRXJyb3IKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBpZiAiLS1oaW50IiBpbiBzeXMuYXJndjoKICAgICAgICBwcmludCgiemlwKHgsdykg6YWN5a+577yb6K+v5beuIGU9cHJlZC1577yb5a+55p2D6YeN55qE5YGP5a+85Li6IDIqZSp4W2ld77yM5a+55YGP572u5Li6IDIqZeOAguWPguaVsOWHj+WOu+WtpuS5oOeOh+S5mOWBj+WvvOOAgiIpCiAgICB4LCB5LCB3LCBiID0gWy44LC41XSwgLjgsIFsuNCwuMl0sIC4xCiAgICBuYW1lID0gImRvdCIKICAgIHRyeToKICAgICAgICBhc3NlcnQgaXNjbG9zZShkb3QoeCx3KSwuNDIpCiAgICAgICAgYXNzZXJ0IGlzY2xvc2UoZG90KFsxLC0yLDNdLFsyLDMsMV0pLC0xKQogICAgICAgIG5hbWUgPSAicHJlZGljdCIKICAgICAgICBhc3NlcnQgaXNjbG9zZShwcmVkaWN0KHgsdyxiKSwuNTIpCiAgICAgICAgbmFtZSA9ICJsb3NzIgogICAgICAgIGFzc2VydCBpc2Nsb3NlKGxvc3MoLjUyLHkpLC4wNzg0KQogICAgICAgIG5hbWUgPSAic3RlcCIKICAgICAgICBuZXcsIGJpYXMgPSBzdGVwKHgseSx3LGIsLjEpCiAgICAgICAgYXNzZXJ0IHc9PVsuNCwuMl0gYW5kIGxlbihuZXcpPT0yCiAgICAgICAgYXNzZXJ0IGFsbChpc2Nsb3NlKGEsdCkgZm9yIGEsdCBpbiB6aXAoWypuZXcsYmlhc10sWy40NDQ4LC4yMjgsLjE1Nl0pKQogICAgICAgIGFzc2VydCBzdGVwKFswLDBdLDEsWzEsMl0sMCwuMjUpPT0oWzEsMl0sLjUpCiAgICAgICAgZm9yIGkgaW4gcmFuZ2UoMTEpOgogICAgICAgICAgICBwcmVkPXByZWRpY3QoeCx3LGIpCiAgICAgICAgICAgIHByaW50KGYiU3RlcCB7aTowMmR9ICAg6aKE5rWLIHtwcmVkOi42Zn0gICDmjZ/lpLEge2xvc3MocHJlZCx5KTouOGZ9IikKICAgICAgICAgICAgaWYgaTwxMDogdyxiPXN0ZXAoeCx5LHcsYiwuMSkKICAgICAgICBhc3NlcnQgbG9zcyhwcmVkLHkpPC4wMDAxCiAgICAgICAgcHJpbnQoIumAmui/h++8geWGjeivlSBscj0wLjbvvIzop6Pph4rmjZ/lpLHkuLrkvZXlop7lpKfjgILljZXmoLfmnKzmi5/lkIjkuI3og73or4HmmI7ms5vljJbog73lipvjgIIiKQogICAgZXhjZXB0IE5vdEltcGxlbWVudGVkRXJyb3I6CiAgICAgICAgc3lzLmV4aXQoZiLkuIvkuIDmraXvvJrlrp7njrAge25hbWV977yM5L+d5a2Y5ZCO6YeN5paw6L+Q6KGM44CCIikKICAgIGV4Y2VwdCBBc3NlcnRpb25FcnJvcjoKICAgICAgICBzeXMuZXhpdChmIuivt+WkjeafpSB7bmFtZX0g55qE6K6h566X57uT5p6c44CCIikK" download="day01.py">下载 Python 练习 ↓</a><pre>python3 day01.py</pre>先完成 dot，再写 predict、loss 和 step。运行时按提示逐个修正。':'')+(d>=21?'<details><summary>这一小时怎么用</summary>5 分钟模拟 · 20 分钟跟看与阅读 · 25 分钟改代码 · 10 分钟闭卷复述</details>':'<details><summary>今天的 6 小时怎么安排</summary>30 分钟复习 · 90 分钟原理与推导 · 30 分钟手写 · 90 分钟源码对照 · 60 分钟独立实验 · 30 分钟求职 · 30 分钟口述测验。第 1 天用源码时间读练习里的断言并验证梯度。</details>')+'</section><section class=card id=test><h2>04　随堂测验</h2><div id=q>'+quiz()+'</div><h3 style="margin-top:18px">面试追问　'+ask+'</h3>'+shortQuestion()+'<textarea placeholder="写下你的回答、验证结果和还没想清楚的地方…" oninput="takeNote(this)">'+E(S.notes[d])+'</textarea></section><section class=card><h2>今日验收</h2>'+['能脱稿解释原理和适用边界','完成独立练习，记录一次失败及修正',d>=21?'独立修改示例并跑通对照测试':d<2?'列一条有证据的个人项目贡献':d<4?'整理一条岗位要求与简历证据':'完成一次投递、面试或跟进'].map((t,i)=>'<label class=check><input type=checkbox '+(S.c[d+'-'+i]?'checked':'')+' onchange="S.c[d+\'-'+i+'\']=this.checked;taskChange('+i+');save();menu();statusLine()">'+t+'</label>').join('')+'<div class=split><small id=status>'+statusText()+'</small><button class=primary onclick="go('+(d!==20?pathOrder[pathOrder.indexOf(d)+1]:'20,3')+')">'+(d!==20?'下一课':'求职复盘')+' →</button></div></section>'+backup}
+const statusText=()=>done(d)?'✓ 今日已完成':'答对测验并勾选三项后计入进度',statusLine=()=>$('#status').textContent=statusText()
+function quiz(){let r=D[d],a=S.q[d];return '<h3>'+r[4]+'</h3>'+((d*7+3)%5>1?[5,6]:[6,5]).map(j=>'<button class=outline onclick="answer('+(j===5)+')">'+r[j]+'</button>').join('')+(a==null?'':'<p class='+(a?'good':'bad')+'>'+(a?'✓ 正确。':'再想一想。')+r[7]+'</p>')}
+function answer(ok){S.q[d]=ok;enrol(d);if(!ok){S.wrong[d]=1;weak(d);S.master[d+"-1"]=false}save();menu();$('#q').innerHTML=quiz();statusLine()}
+function review(){return '<h1>错题本</h1><p>答错的题目自动收录。复习时先口述，再看解析。</p>'+(Object.keys(S.wrong).map(i=>'<div class=card><small>DAY '+num(+i)+(S.q[i]?' · 已订正':' · 待复习')+'</small><h3>'+D[i][4]+'</h3><details><summary>解析</summary>'+D[i][7]+'</details><button onclick="go('+i+');$(\'#q\').scrollIntoView()">再答一次 →</button></div>').join('')||'<div class=card>暂无错题。<button onclick="go(d)">继续学习 →</button></div>')+backup}
+const intro=`<h3>从向量到矩阵</h3><p>向量把多个特征按固定顺序放在一起。点积把对应位置相乘再求和。若特征和权重都非零，点积再除以两者长度之积就是余弦相似度。它只衡量方向。把几个样本的向量叠成行，就得到矩阵 X。形状 [3,2] 乘 [2,1] 得到三个预测值 [3,1]。张量把这样的数组扩展到更多维度。</p>
+<pre>JS      x.reduce((s,v,i) => s + v*w[i], 0) + b
+Python  sum(a*c for a,c in zip(x,w)) + b
+
+ŷ = 0.8 × 0.4 + 0.5 × 0.2 + 0.1 = 0.52
+L = (0.52 − 0.8)² = 0.0784</pre>
+<h3>为什么能学到东西？</h3><p>第一个权重增加 0.01，预测上升 0.008。当前预测偏低，所以这次调整会减小误差。导数把这种试探变成计算。沿计算图从损失往回走，每经过一个操作就乘上它的局部导数，这就是反向传播的核心。</p>
+<details><summary>先手算，再展开核对第 1 步</summary><pre>误差 e = −0.28
+∂L/∂ŷ = 2e = −0.56
+∂L/∂w₁ = 2e × 0.8 = −0.448
+∂L/∂w₂ = 2e × 0.5 = −0.28
+∂L/∂b = 2e = −0.56
+学习率 0.1，同步更新
+w = [0.4448, 0.228]，b = 0.156
+新预测 0.62584</pre></details>
+<details><summary>单个线性神经元有什么局限？</summary><p>叠加线性层仍能合并成一个线性变换加偏置。引入 ReLU(z)=max(0,z) 后可以分段拟合。实验中使用线性输出，可能超过 0 到 1；实际预测比例可用 Sigmoid 限制范围。一个样本的损失降到零也不能证明泛化。</p></details>
+<details><summary>进阶实验 · 用 NumPy 或 PyTorch 验证</summary><p>取第二个样本 [0.2,0.7]，标签 0.4。用 NumPy 的 X @ w + b 同时计算两行。用 PyTorch 设置 requires_grad=True，对平均平方损失调用 backward()，对照手算的两个样本梯度的均值。再加 4 个隐藏单元和 ReLU，记录拟合与留出样本的误差。</p></details>`
+const labMap={0:0,1:1,2:2,4:3,5:3,13:4,14:4},names=['梯度下降','Attention','Token 采样','Agent Loop','视频任务']
+function labs(){return '<h1>交互实验室</h1><p>所有计算都在浏览器本地完成。模型和视频任务使用教学模拟。</p><div id=choices></div><section class=lab id=lab></section>'+backup}
+let w,b,lr,historyL,step,mode,t
+function lab(i){
+if($('#choices'))$('#choices').innerHTML=names.map((n,j)=>'<button class="'+(i===j?'active':'')+'" onclick="lab('+j+')">'+n+'</button>').join('')
+w=[.4,.2];b=.1;lr=.1;historyL=[.0784];step=0;mode=0;t=1
+$('#lab').innerHTML='<div class=tag>LAB 0'+(i+1)+'　 /　 '+names[i]+'</div><div id=viz></div>'
+if(!i){$('#viz').innerHTML='<div class=cols><div><h2>让预测靠近 0.80</h2><div id=values></div><div class=split><small>学习率 η</small><strong id=rate>0.10</strong></div><input aria-label=学习率 type=range min=0 max=.7 value=.1 step=.01 oninput="lr=+this.value;$(\'#rate\').textContent=lr.toFixed(2)"></div><div id=plot></div></div><div class=row><button class=primary onclick="train(1)">训练一步 →</button><button onclick="train(10)">连续 10 步</button><button onclick="lab(0)">重置</button><small>试试重置后把 η 调到 0.60</small></div>';train(0)}
+else if(i<3){$('#viz').innerHTML='<h2>'+(i===1?'哪一个词得到更多关注？':'温度如何影响采样？')+'</h2><p>'+(i===1?'Q = [q, 1]，K 分别为 [1,0]、[0,1]、[−1,0]。分数除以 √2 后归一化。':'固定 logits = [2, 1, 0]，用 Softmax(logits / T) 计算下一词概率。')+'</p><div id=bars></div><label>'+(i===1?'q':'温度 T')+' = <strong id=temp></strong><input type=range min='+(i===1?-3:.1)+' max=3 step=.1 value=1 oninput="t=+this.value;prob('+i+')"></label>';prob(i)}
+else{flow(i)}}
+function prob(i){
+if(i===1){
+if(!$('#mask'))$('#viz').insertAdjacentHTML('beforeend','<label><input type=checkbox id=mask onchange="prob(1)">屏蔽最后一项，模拟只允许看前两项</label><div id=trace></div>')
+let hide=$('#mask').checked, raw=[t,1,-t],scores=raw.map((v,j)=>hide&&j===2?-Infinity:v/Math.sqrt(2)),ex=scores.map(Math.exp),sum=ex.reduce((a,b)=>a+b,0),a=ex.map(x=>x/sum)
+$('#temp').textContent=t.toFixed(1)
+$('#bars').innerHTML=a.map((v,j)=>['我','喜欢','猫'][j]+'　'+(100*v).toFixed(2)+'%<div class=bar style="width:'+100*v+'%"></div>').join('')
+$('#trace').innerHTML='<table><tr><th>位置</th><th>点积</th><th>缩放/遮挡</th><th>指数</th><th>权重 × V</th></tr>'+a.map((v,j)=>'<tr><td>'+['我','喜欢','猫'][j]+'</td><td>'+raw[j].toFixed(1)+'</td><td>'+(hide&&j===2?'−∞':scores[j].toFixed(3))+'</td><td>'+ex[j].toFixed(3)+'</td><td>'+(v*[1,2,4][j]).toFixed(3)+'</td></tr>').join('')+'</table><small>指数和 '+sum.toFixed(4)+'　·　V = [1, 2, 4]</small><h2>加权输出　<strong>'+(a[0]+2*a[1]+4*a[2]).toFixed(3)+'</strong></h2>'+(hide?'<p>固定 Q 做对照。第三项取指数后为 0，其余两项重新分配全部权重。真实因果掩码在第 2 行会遮住第 3 列。</p>':'')
+return
+}
+let a=i===1?[t,1,-t].map(x=>x/Math.sqrt(2)):[2/t,1/t,0],sum=a.reduce((s,x)=>s+Math.exp(x),0),p=a.map(x=>Math.exp(x)/sum);$('#temp').textContent=t.toFixed(1);$('#bars').innerHTML=p.map((v,j)=>(i===1?['我','喜欢','猫']:['苹果','火锅','西瓜'])[j]+'　'+(100*v).toFixed(2)+'%<div class=bar style="width:'+100*v+'%"></div>').join('')+(i===1?'V = [1, 2, 4]，加权输出 '+(p[0]+2*p[1]+4*p[2]).toFixed(3)+'<br>':'')}
+function train(n){
+let pred=()=>.8*w[0]+.5*w[1]+b
+while(n--&&historyL.length<101){let g=2*(pred()-.8)*lr;w[0]-=.8*g;w[1]-=.5*g;b-=g;historyL.push((pred()-.8)**2)}
+let l=historyL.at(-1),k=historyL.length-1,m=Math.max(...historyL),x=j=>20+320*j/Math.max(10,k),y=v=>142-115*v/m
+$('#values').innerHTML='<div class=row><div><small>预测 ŷ</small><div class=num>'+pred().toFixed(5)+'</div></div><div><small>平方损失 L</small><div class=num>'+(l<.00001||l>999?l.toExponential(2):l.toFixed(5))+'</div></div></div><p>w = ['+w.map(v=>v.toFixed(4)).join(', ')+']　b = '+b.toFixed(4)+'</p>'
+$('#plot').innerHTML='<div class=split><small>损失曲线 · 纵轴自动缩放</small><strong>STEP '+k+' / 100</strong></div><svg viewBox="0 0 360 170">'+[27,65,103,142].map(v=>'<path d="M20 '+v+'H340" stroke="#42516a" stroke-dasharray="4 5"/>').join('')+'<polyline stroke="#70e2c5" fill="none" stroke-width="3" points="'+historyL.map((v,j)=>x(j)+','+y(v)).join(' ')+'"/><circle cx="'+x(k)+'" cy="'+y(l)+'" r="6" fill="#70e2c5"/><g font-size="12" fill="#c1cce3"><text x="16" y="162">0</text><text x="318" y="162">'+Math.max(k,10)+'</text></g></svg><small>'+(k===100?'已达上限，请重置。':!k?'先猜一猜，第一步后预测会变大还是变小？':l>historyL[k-1]?'损失升高，尝试调小学习率。':l===historyL[k-1]?'损失未变。':'损失下降，比较前后两次的误差。')+'</small>'}
+function flow(i){
+let video=i===4,lines=video?['提交两个 15 秒片段','第二段先完成，保留片段编号',mode===1?'第一段轮询失败':'第一段完成，按编号排序 1 → 2',mode===1?'报告失败，尝试保存已完成的第二段':mode===2?'合并失败，停止，保留片段信息':'合并成功，保存 30 秒成片']:['用户想查询自己的订单 A01','模型请求 lookup_order，调用 ID 为 c1',mode?'归属校验失败，拒绝访问':'应用校验参数、用户身份与订单归属',mode?'结束，不调用查询工具':'工具返回已发货，按 c1 回填并生成答复']
+$('#viz').innerHTML='<h2>'+(video?'乱序完成的两个片段':'工具调用与权限校验')+'</h2><select aria-label=模拟情形 onchange="mode=+this.value;step=0;flow('+i+')">'+(video?['正常','轮询失败','合并失败']:['正常','无权限']).map((v,j)=>'<option value='+j+' '+(mode===j?'selected':'')+'>'+v+'</option>').join('')+'</select><ol>'+lines.map((v,j)=>'<li style="color:'+(j<=step?'#79ead3':'#a4aec0')+'">'+(j<=step?v:'等待执行')+'</li>').join('')+'</ol><button class=primary onclick="step=(step+1)%4;flow('+i+')">'+(step===3?'重新开始':'下一步 →')+'</button>　<small>本地模拟，无外部调用</small>'}
+const backup='<details><summary>进度备份与迁移</summary><p>分享版只含当前章节、学习勾选、测验正误和复习状态。个人版还含笔记、求职记录与评分，请勿转发。两者均不包含服务器数据库。导入会替换当前进度，请先备份。</p><button class=primary onclick="dump(true)">导出分享版进度</button><button class=outline onclick="dump()">导出个人版 JSON</button><br><label>导入进度 <input type=file accept=".json" onchange="restore(this)"></label></details>'
+function shareProgress(){
+ const data={d:Number.isInteger(S.d)?S.d:0,notes:{},jobs:[],box:{}}
+ for(const k of ['c','q','wrong','master','enrolled']){
+  data[k]=Object.fromEntries(Object.entries(S[k]||{}).filter(([id,v])=>/^[0-9-]+$/.test(id)&&(typeof v==='boolean'||v===0||v===1)))
+ }
+ for(const [id,row] of Object.entries(S.box||{})){
+  if(!/^[0-9]+$/.test(id))continue
+  data.box[id]=Object.fromEntries(Object.entries(row).filter(([k,v])=>['due','gap','weak','last','grade','times'].includes(k)&&(Number.isFinite(v)||typeof v==='boolean')))
+ }
+ return data
+}
+function dump(share=false){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(share?shareProgress():S,null,2)],{type:'application/json'}))
+ a.download=share?'agent-lab-progress-share.json':'agent-lab-progress-private.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+async function restore(el){if(!el.files.length)return;try{let o=JSON.parse(await el.files[0].text());if(!D[o.d]||!Number.isInteger(o.d)||!['c','q','wrong','notes'].every(k=>o[k]&&typeof o[k]==='object')||!Array.isArray(o.jobs)||o.jobs.some(j=>!Array.isArray(j))||Object.keys(o.wrong).some(k=>!/^\d+$/.test(k)||!D[k]))throw Error();if(confirm('确认用备份替换当前进度？')){S=o;initStudy();card=null;notice="";go(o.d,queue().length?4:0)}}catch{alert('无法读取，请使用本课程导出的 JSON')}}
+function jobs(){return '<h1>求职记录</h1><p>AI 全栈 / Agent 应用 / 多模态</p><div class=card><h3>项目讲述边界</h3>你的项目　用实际提交说明改动与验证方法。<br>Video Skill　说明参与程度，单独演示个人复现。<br>框架学习　区分架构阅读和本人交付。</div><form class=row onsubmit="event.preventDefault();S.jobs.push([this.role.value,this.memo.value,0]);save();go(d,3)"><input required name=role placeholder="公司 · 岗位"><input name=memo placeholder="要求 / 跟进日期"><button class=primary>添加记录</button></form><div id=jobs>'+S.jobs.map(([r,m,s],j)=>'<div class="card split"><div><b>'+E(r)+'</b><p>'+E(m)+'</p></div><select aria-label=进度 onchange="S.jobs['+j+'][2]=+this.value;save()">'+['待投递','已投递','面试中','Offer','结束'].map((v,k)=>'<option value='+k+' '+(k===s?'selected':'')+'>'+v+'</option>').join('')+'</select><button onclick="if(confirm(\'删除这条记录？\')){S.jobs.splice('+j+',1);go(d,3)}">删除</button></div>').join('')+'</div><p>仅保存在本机浏览器，不发送申请。</p>'+backup}
+const concepts=[["梯度下降", "不看公式，解释一个权重为什么要减去学习率乘梯度。", "梯度指向局部上升最快的方向。取反方向的小步通常会下降，过大则可能越过最低点。", "平方损失对 w₂ 的偏导含 x₂。若它恒为零，数据项对这个权重没有学习信号；正则项仍可能改变它。", "0"], ["Q、K、V", "为什么有了 Q 和 K 还需要 V？", "Q 和 K 决定每项的混合比例，V 承载被读取的内容。维持 Q、K 不变而替换 V，权重不变，输出通常会改变。", "先屏蔽再做 Softmax，才会在可见项上归一化。若事后直接置零而不重新归一化，剩余权重和通常小于 1。", "1"], ["KV Cache", "为什么自回归推理通常不缓存旧 Q？", "本轮用新位置的 Q 查询所有可见位置的 K、V。旧位置的 Q 已经完成对应输出的计算。", "标准全注意力且批量和精度不变时，缓存按位置累积，长度翻倍约占两倍空间；滑动窗口有上限。", "2"], ["流式解码", "同一条消息跨两个 chunk，前端如何恢复？", "用同一个解码器增量解码字节，缓冲未完成的行，按协议切分后再解析，结束时处理尾部。", "取决于后端。请求内任务可以响应断开而取消，独立队列中的任务仍会执行，需要单独取消或重连查询。", "3"], ["工具调用", "模型返回一次工具请求之后，应用要做什么？", "检查工具名、参数、资源权限和必要的确认，执行受控工具，保留调用 ID 回填结果，再决定继续或停止。", "按调用 ID 关联请求与结果，按协议需要的顺序发送。检查重复、遗漏和未知 ID，不能假设完成顺序。", "3,4"], ["Agno 会话", "怎样验证两个用户的对话不会串线？", "用两个独立身份交替发起请求，在每轮放不同标记，核查会话键、存储查询和最终回复。", "账号归属、授权和业务事务由应用负责。框架可管理配置过的会话历史，但仍要检查持久化与隔离配置。", "5"], ["阶段产物", "为什么要对建站中间文件单独验收？", "模型的完成标记不能保证文件存在、字段齐全或属于本轮。验证运行 ID、结构和引用后才启动后续阶段。", "用租户和运行 ID 隔离目录，在独立临时文件生成后原子替换。多个并发发布还需要版本检查。", "6"], ["上下文选择", "压缩长对话时哪些内容必须保留？", "保留原始约束、已确认版本、素材 ID、关键工具结果及待处理事项，用引用代替冗长日志。", "先提取互相独立的约束。兼容时组合规则，冲突时按已知优先级处理，仍有关键歧义再询问。", "2,6"], ["Skill 设计", "一条视频 Skill 应该把哪些工作交给脚本？", "模型适合创意和判断。总时长、素材存在性、价格授权和提交前校验适合由可测试的程序执行。", "保留未改变的素材和确认记录；沿引用关系标记受影响的分镜、音频及合并结果，再验证衔接。", "8"], ["检索与重排", "答案不在候选列表里，重排能补救吗？", "只对原候选排序不能引入遗漏文档。先核查切分、索引、过滤与召回，再评估重排。", "不同模型的向量空间或维度可能不同。用匹配模型重新编码并验证新索引，再切换查询流量。", "2,8"], ["MCP", "服务公布某个工具，是否代表模型可以执行？", "发现只提供名称和输入说明。应用要按用户权限筛选，服务端也必须验证请求。", "设置总预算与取消机制。只在语义安全时有限重试；有副作用且受理未知时先查原状态。", "5,9"], ["视频理解", "为什么逐帧看起来正确，视频依然可能有问题？", "帧内主体相符不代表跨帧连贯。物体位置、身份、运动方向、口型可能突然跳变。", "可能漏掉短暂闪烁和转场。先粗扫，再对边界与高速动作加密采样，抽取整段人工复核。", "2"], ["素材依赖图", "怎样区别循环依赖和重复使用同一素材？", "DFS 回到访问中的节点才构成环。已完成节点可复用，两个分镜共享一张商品图很正常。", "共享身份和场景参考，约定前段结束姿态与后段起始动作。需要严格接帧时使用尾帧串行生成，并验收边界。", "9,12"], ["片段并发", "片段 B 先完成，怎样避免把它放到开头？", "按稳定片段编号收集，检查编号完整且无重复，再按编号排序合并。", "单进程线程池不限制全部实例。用统一队列、供应商并发配额和用户限额控制提交，持续监控队列等待。", "13"], ["请求幂等", "生成超时后为什么不能换一个 ID 直接重发？", "超时无法证明服务没有受理。保留原意图标识，查询或按服务端支持的幂等协议继续，避免重复扣费。", "持久化远端任务 ID、业务版本和已知状态。恢复时按 ID 查询，设置截止时间与退避，核对返回身份后处理终态。", "14"], ["工作流编排", "什么时候值得让多个 Agent 协作？", "子任务有相对独立的上下文、工具或判断目标时可分工。输入输出明确的确定性步骤优先用函数实现。", "增加调度轮次、上下文传递成本、错误传播和追踪难度。与固定工作流用相同评测集对比。", "7,14"], ["重试预算", "三层调用各最多尝试三次，最坏调用底层多少次？", "最多 27 次。统一截止时间，尽量只由一层负责有限重试，使用退避和抖动。", "参数或权限错误、预算已耗尽、备用路径不支持必要能力时停止。副作用状态未知时转入核实。", "15,16"], ["任务评测", "如何验证“改标题但不要发布”成功？", "回读保存后的标题，比较发布状态，检查轨迹是否有越权动作。回复文本本身不足以证明成功。", "划分开发集与保留集，限制检索可见范围，不把标准答案送进被测输入，记录案例版本并检查近重复。", "10,11,16"], ["任务恢复", "断线重连后怎样避免进度重复和跳步？", "按任务版本与事件序号去重，检测缺口后补读，或刷新权威快照并从新游标继续。", "领取任务时记录持有者和到期时间，定期续租；超时回收后用版本令牌阻止旧执行者提交，外部写入仍需幂等。", "4,15,17"], ["项目复盘", "如何证明你对视频工作流的理解？", "区分团队实现、个人参与和独立复现。展示可复验输入、故障注入、实际观察和未验证的边界。", "选一个能指出改动位置的例子，说明个人范围、可选方案、验证方法和局限。仅阅读的部分明确说明。", "18,19"], ["容量估算", "每秒到达 2 个任务，平均停留 45 秒，稳定时系统内平均有多少任务？", "按平均到达率乘平均停留时间，约 90 个，包括排队和执行。系统持续过载时不能套用稳态估算。", "先独立复现，再说明为什么旧答案会失败，给出最小反例和通过条件，最后换一个输入复测。", "20"]], dimensions=['理解','回忆','实作','面试'], kinds=['原理','案例','追问'], grades=['完全忘记','有点困难','基本掌握','非常简单']
+const pathOrder=[0,1,2,3,4,21,22,23,...Array.from({length:16},(_,i)=>i+5)]
+const extra=[
+{
+ title:'LangChain 工具调用',topic:'LangChain · 工具',goal:'用 create_agent 接手昨天写过的循环，查清视频素材是否可用。',time:'17:56',video:'BV1vbAfzEEG7',part:12,film:'LangChain 1.x · 在智能体中定义工具',hint:'看到工具定义时先暂停。只给模型工具名和参数，它能知道你的素材库里有什么吗？',
+ refs:[['langchain/agents','create_agent 与模型循环'],['langchain/tools','工具定义与类型约束']],
+ problem:'模型说“素材已就绪”，能开始生成了吗？',story:'用户想用 bag-01 做一条 30 秒视频。工具查到的是 missing，模型却生成了“可以开始”。如果你把最后一句回复直接当成程序状态，就会带着不存在的图片启动任务。请跟踪下面四条消息，找出真正能驱动下一步的那一条。',
+ challenge:'查两张图时，第二个工具先返回。如何避免把结果贴错？',solution:'给每次调用保留独立的 ID。ToolMessage.tool_call_id 对应 AIMessage.tool_calls 中的 id。再检查返回数据是否匹配目标素材和当前工作区。',
+ why:'把工具想成一个有类型说明的前端事件处理函数。@tool 将函数名、文档和参数类型包装成工具。模型通过 AIMessage 提出调用，框架执行工具并将结果装进 ToolMessage，再请求模型生成回答。create_agent 组织这个循环。你的应用仍要检查身份、权限和业务状态。',
+ code:`@tool
+def find_asset(asset_id: str) -> str:
+    """查询演示素材是否就绪。"""
+    return "ready" if asset_id == "bag-01" else "missing"
+
+agent = create_agent(model=FixtureModel(asset="bag-01"),
+                     tools=[find_asset])
+out = agent.invoke({"messages": [
+    {"role":"user", "content":"查素材 bag-01"}
+]})
+for msg in out["messages"]:
+    print(msg.type, msg.content)`,
+ trace:'配套脚本中的 FixtureModel 固定发出请求，方便你复现消息顺序。它没有理解自然语言。读 lookup 时留意倒数第二条消息。取固定下标仅适用于这份演示，真实业务要按调用 ID 找到有效结果。',
+ task:'在脚本中添加一个 poster-02 素材，让工具也能查到它。再用不存在的 ID 验证拒绝分支。对比 Day 05，指出框架接管的循环和你必须保留的授权判断。',
+ quiz:['哪个字段把工具结果配回本次请求？','tool_call_id','工具返回的自然语言','同一个函数在一轮里能调用多次，工具名不能唯一标识一次调用。'],
+ oral:'把你的手写 Agent 换成 create_agent 后，哪些边界仍由你负责？',answer:'工具授权、输入输出验证、执行预算、错误处理和副作用幂等仍需应用负责。举出一个查到别人的素材却格式合法的反例。',
+ recall:['请说出一次成功查素材的四条消息。','HumanMessage → 含 tool_calls 的 AIMessage → ToolMessage → 最终 AIMessage。工具执行发生在中间两条之间。'],prior:'5'
+},
+{
+ title:'LangGraph 状态与分支',topic:'LangGraph · 路由',goal:'把查素材、等待批准和补资料拆成能单独验证的节点。',time:'16:28',video:'BV1rVXfBAEA5',part:3,film:'LangGraph 核心组件 · State',hint:'把 State 和前端 store 对照，观察一个节点只返回部分字段时，其余字段还在不在。',
+ refs:[['langgraph/graph-api','State、节点与条件边'],['langgraph/quickstart','从零构建一张图']],
+ problem:'只改一个字段，为什么整条工作流换了方向？',story:'假设你在维护视频创作后台。查到素材就等用户确认，查不到就请求补图。这个判断有明确的业务条件，写成纯函数就能给它喂两种输入，独立测试两条路径。',
+ challenge:'check 节点同时连了一条通向生成的普通边和一条缺图时终止的条件边，安全吗？',solution:'两类边可能一起调度，普通边不会因选中了另一条条件边自动失效。用一处条件路由决定互斥的下一步，渲染节点自身也要校验前置条件。',
+ why:'State 保存一个任务共享的数据。Node 接收当前状态并返回更新，像一个读取 store 并提交 patch 的处理器。Edge 描述接下来执行谁。条件边根据更新后的状态选路，START 和 END 标记入口与结束。compile 先把图编译成可运行对象，invoke 才执行任务。',
+ code:`class Video(TypedDict, total=False):
+    asset: str
+    status: str
+
+def check(state):
+    return {"status": lookup(state["asset"])}
+
+def route(state):
+    return "review" if state["status"] == "ready" else "missing"
+
+graph = StateGraph(Video)
+graph.add_node("check", check)
+graph.add_edge(START, "check")
+graph.add_conditional_edges("check", route, ["review", "missing"])`,
+ trace:'这里省略了后续节点，完整图见配套脚本。输入 {"asset":"bag-01"}，check 只返回 status，合并后仍保留 asset。路由返回节点名，不需要再请求模型。对照一个自动建站流程，试着把准备资料和生成页面之间的校验抽成一条条件边。',
+ task:'为素材增加 processing 状态，分流到等待节点。先写出三组输入与预期路径，再运行。若增加回查循环，设置最大次数，防止任务永久等待。',
+ quiz:['check 返回的更新何时用于选路？','节点更新合并后，路由读取新状态','只能读取图启动前的原始输入','条件边能根据源节点产生的状态选择下一步。'],
+ oral:'如何设计一个测试，证明素材缺失时不会调用渲染接口？',answer:'注入 missing 结果，模拟渲染接口并记录调用数。断言最终提示补图、渲染调用为零、轨迹没有进入批准或生成节点。',
+ recall:['State、Node 和 Edge 各自回答什么问题？','当前有哪些数据、这一步做什么、下一步去哪里。普通顺序边适合固定依赖，条件边适合可计算的分支。'],prior:'22'
+},
+{
+ title:'LangGraph 暂停与恢复',topic:'LangGraph · 恢复',goal:'让用户隔天确认脚本后继续生成，最后合并两个并行完成的片段。',time:'08:39',video:'BV1rVXfBAEA5',part:9,film:'LangGraph · Human-in-the-loop 人工确认',hint:'留意 thread_id 和 resume。想象用户关闭页面后重新打开，程序怎样知道该恢复哪一次创作？',
+ refs:[['langgraph/interrupts','interrupt 与恢复语义'],['langgraph/persistence','检查点与线程'],['langgraph/graph-api','并行分支和合并']],
+ problem:'用户点一次确认，为什么有可能扣两次费？',story:'如果在 review 节点里先调付费 API，再执行 interrupt，恢复时节点会从头运行。第一次等待用户，第二次带着用户的答案回来，前面的调用就可能再发生一次。先在实验里走一次拒绝路径，看看渲染节点是否出现。',
+ challenge:'检查点能保证支付接口只被调用一次吗？',solution:'不能。检查点保存图的进度，无法和第三方扣款自动组成原子事务。把副作用放到批准后的节点，用稳定业务键去重；响应丢失先查原任务。',
+ why:'给图配置持久化 checkpointer，给每次创作分配 thread_id。interrupt 暂停并把请求交给界面。用相同配置传入 Command(resume=True) 后，原节点从头重进，interrupt 返回确认值。拒绝应有明确的结束路径。恢复前，应用还要验证审批人的权限和版本。',
+ code:`def review(state):
+    decision = interrupt({"asset": state["asset"]})
+    return {"approved": decision is True}
+
+config = {"configurable": {"thread_id": "v3"}}
+with SqliteSaver.from_conn_string(db) as store:
+    app = build(store)
+    app.invoke({"asset": "bag-01"}, config)
+with SqliteSaver.from_conn_string(db) as store:
+    app = build(store)
+    app.invoke(Command(resume=True), config)`,
+ trace:'并发扩展：批准后，dispatch 同时连接 part1 与 part2。两个节点向 clips 写入列表，用 Annotated[list, add] 指定合并规则，避免同一步同时覆盖同一字段。add_edge(["part1","part2"],"merge") 等两条路径都完成。最后按片段编号排序；片段数量动态变化时再考虑 Send。',
+ task:'先运行完整脚本，确认数据库关闭后能恢复。将 True 改成 False，确认没有渲染。再交换片段到达顺序，写一个测试拒绝重复编号。比较 SQLite 与仅保存在内存的检查点。',
+ quiz:['恢复一次暂停中的任务需要什么？','原检查点存储、相同 thread_id 与恢复值','只要重新发送原始输入','恢复值回到对应 interrupt。新线程没有这次创作的暂停状态。'],
+ oral:'两个并行节点同时写 clips，如何确保片段不会丢失或颠倒？',answer:'指定 reducer 合并两条更新，等所有前置分支完成后，按稳定编号去重、校验完整性并排序。检查点之外的外部请求仍需要幂等保护。',
+ recall:['为什么不要在 interrupt 前直接扣费？','恢复会重新执行该节点前面的代码。审批和付费分节点，付费服务也要使用版本化的幂等键。'],prior:'23'
+}]
+for(const x of extra){
+ const ids=x.refs.map(([path,name])=>links.push(['https://docs.langchain.com/oss/python/'+path,'官方文档 · '+name])-1)
+ D.push([x.title,x.goal,x.why,x.task,...x.quiz,x.oral])
+ guides.push([x.problem,x.story,x.challenge,x.solution,ids.join(','),x.hint])
+ movies.push([x.video,x.film,x.hint]);runtimes.push(x.time)
+ concepts.push([x.topic,...x.recall,x.answer,x.prior])
+}
+concepts[5][4]+=',22';concepts[13][4]+=',24';concepts[14][4]+=',24'
+function courseDetails(){
+ const x=extra[d-21]
+ return `<h3>读代码 · ${x.topic}</h3><pre>${E(x.code)}</pre><p>${x.trace}</p>
+ <details><summary>下载完整 Python 实验 · 三课共用</summary>
+ <p>在 Mac 上打开终端，切换到脚本所在目录。已有 uv 时直接运行以下命令。首次运行会安装依赖，无需模型密钥。</p>
+ <a href="data:text/plain;base64,IyAvLy8gc2NyaXB0CiMgcmVxdWlyZXMtcHl0aG9uID0gIj49My4xMSIKIyBkZXBlbmRlbmNpZXMgPSBbImxhbmdjaGFpbj49MSw8MiIsICJsYW5nZ3JhcGg+PTEsPDIiLCAibGFuZ2dyYXBoLWNoZWNrcG9pbnQtc3FsaXRlPj0zLDw0Il0KIyAvLy8KIiIidXYgcnVuIHZpZGVvX2FnZW50LnB5ICAgfCAgIOaooeWei+S4jua4suafk+S4uuaooeaLn++8jOW3peWFt+OAgeWbvuOAgVNRTGl0ZSDmo4Dmn6XngrnnnJ/lrp7ov5DooYzjgIIiIiIKZnJvbSB0eXBpbmcgaW1wb3J0IFR5cGVkRGljdCwgQW5ub3RhdGVkCmZyb20gb3BlcmF0b3IgaW1wb3J0IGFkZApmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKZnJvbSB0ZW1wZmlsZSBpbXBvcnQgVGVtcG9yYXJ5RGlyZWN0b3J5Cgpmcm9tIGxhbmdjaGFpbi5hZ2VudHMgaW1wb3J0IGNyZWF0ZV9hZ2VudApmcm9tIGxhbmdjaGFpbi50b29scyBpbXBvcnQgdG9vbApmcm9tIGxhbmdjaGFpbl9jb3JlLmxhbmd1YWdlX21vZGVscy5jaGF0X21vZGVscyBpbXBvcnQgQmFzZUNoYXRNb2RlbApmcm9tIGxhbmdjaGFpbl9jb3JlLm1lc3NhZ2VzIGltcG9ydCBBSU1lc3NhZ2UsIFRvb2xNZXNzYWdlCmZyb20gbGFuZ2NoYWluX2NvcmUub3V0cHV0cyBpbXBvcnQgQ2hhdEdlbmVyYXRpb24sIENoYXRSZXN1bHQKZnJvbSBsYW5nZ3JhcGguZ3JhcGggaW1wb3J0IFN0YXRlR3JhcGgsIFNUQVJULCBFTkQKZnJvbSBsYW5nZ3JhcGgudHlwZXMgaW1wb3J0IENvbW1hbmQsIGludGVycnVwdApmcm9tIGxhbmdncmFwaC5jaGVja3BvaW50LnNxbGl0ZSBpbXBvcnQgU3FsaXRlU2F2ZXIKCiMgMDVBIMK3IOecn+WunuW3peWFt++8jOWbuuWumuaooeWei+WTjeW6lO+8jOinguWvn+avj+S4qua2iOaBr+eahOinkuiJsuOAggpAdG9vbApkZWYgZmluZF9hc3NldChhc3NldF9pZDogc3RyKSAtPiBzdHI6CiAgICAiIiLmn6Xor6LlvZPliY3mvJTnpLrntKDmnZDmmK/lkKblsLHnu6rjgIIiIiIKICAgIHJldHVybiAicmVhZHkiIGlmIGFzc2V0X2lkID09ICJiYWctMDEiIGVsc2UgIm1pc3NpbmciCgpjbGFzcyBGaXh0dXJlTW9kZWwoQmFzZUNoYXRNb2RlbCk6CiAgICBhc3NldDogc3RyCgogICAgQHByb3BlcnR5CiAgICBkZWYgX2xsbV90eXBlKHNlbGYpOgogICAgICAgIHJldHVybiAidmlkZW8tZml4dHVyZSIKCiAgICBkZWYgYmluZF90b29scyhzZWxmLCB0b29scywgKiprd2FyZ3MpOgogICAgICAgIHJldHVybiBzZWxmCgogICAgZGVmIF9nZW5lcmF0ZShzZWxmLCBtZXNzYWdlcywgc3RvcD1Ob25lLCBydW5fbWFuYWdlcj1Ob25lLCAqKmt3YXJncyk6CiAgICAgICAgaWYgaXNpbnN0YW5jZShtZXNzYWdlc1stMV0sIFRvb2xNZXNzYWdlKToKICAgICAgICAgICAgbXNnID0gQUlNZXNzYWdlKGNvbnRlbnQ9IuW3suafpeivou+8miIgKyBtZXNzYWdlc1stMV0uY29udGVudCkKICAgICAgICBlbHNlOgogICAgICAgICAgICBtc2cgPSBBSU1lc3NhZ2UoY29udGVudD0iIiwgdG9vbF9jYWxscz1bCiAgICAgICAgICAgICAgICB7Im5hbWUiOiAiZmluZF9hc3NldCIsICJhcmdzIjogeyJhc3NldF9pZCI6IHNlbGYuYXNzZXR9LCAiaWQiOiAiY2FsbC0wMSJ9CiAgICAgICAgICAgIF0pCiAgICAgICAgcmV0dXJuIENoYXRSZXN1bHQoZ2VuZXJhdGlvbnM9W0NoYXRHZW5lcmF0aW9uKG1lc3NhZ2U9bXNnKV0pCgpkZWYgbG9va3VwKGFzc2V0KToKICAgIGFnZW50ID0gY3JlYXRlX2FnZW50KG1vZGVsPUZpeHR1cmVNb2RlbChhc3NldD1hc3NldCksIHRvb2xzPVtmaW5kX2Fzc2V0XSkKICAgIHJlc3VsdCA9IGFnZW50Lmludm9rZSh7Im1lc3NhZ2VzIjogW3sicm9sZSI6ICJ1c2VyIiwgImNvbnRlbnQiOiAi5p+l57Sg5p2QICIgKyBhc3NldH1dfSkKICAgIG1zZ3MgPSByZXN1bHRbIm1lc3NhZ2VzIl0KICAgIGZvciBtIGluIG1zZ3M6CiAgICAgICAgcHJpbnQobS50eXBlLCBtLmNvbnRlbnQsIGdldGF0dHIobSwgInRvb2xfY2FsbHMiLCAiIiksIGdldGF0dHIobSwgInRvb2xfY2FsbF9pZCIsICIiKSkKICAgICMg5Lia5Yqh54q25oCB5p2l6Ieq5bel5YW36L+U5Zue77yb5pyA5ZCO5LiA5Y+l6Ieq54S26K+t6KiA55So5LqO5bGV56S644CCCiAgICBhc3NlcnQgbXNnc1stMl0udG9vbF9jYWxsX2lkID09IG1zZ3NbLTNdLnRvb2xfY2FsbHNbMF1bImlkIl0KICAgIHJldHVybiBtc2dzWy0yXS5jb250ZW50CgojIDA1QiDCtyDoioLngrnov5Tlm57lop7ph4/vvIzovrnpgInot6/vvIzlubbooYznu5PmnpzpgJrov4cgcmVkdWNlciDlkIjlubbjgIIKY2xhc3MgVmlkZW8oVHlwZWREaWN0LCB0b3RhbD1GYWxzZSk6CiAgICBhc3NldDogc3RyCiAgICBzdGF0dXM6IHN0cgogICAgYXBwcm92ZWQ6IGJvb2wKICAgIGNsaXBzOiBBbm5vdGF0ZWRbbGlzdFt0dXBsZVtpbnQsIHN0cl1dLCBhZGRdCiAgICByZXN1bHQ6IHN0cgoKZGVmIHJvdXRlKHN0YXRlKToKICAgIHJldHVybiAicmV2aWV3IiBpZiBzdGF0ZVsic3RhdHVzIl0gPT0gInJlYWR5IiBlbHNlICJtaXNzaW5nIgoKZGVmIGpvaW4oc3RhdGUpOgogICAgY2xpcHMgPSBzb3J0ZWQoc3RhdGVbImNsaXBzIl0pCiAgICBpZiBbaSBmb3IgaSwgXyBpbiBjbGlwc10gIT0gWzEsIDJdOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIueJh+autee8uuWkseaIlumHjeWkjSIpCiAgICByZXR1cm4geyJyZXN1bHQiOiAiICsgIi5qb2luKG5hbWUgZm9yIF8sIG5hbWUgaW4gY2xpcHMpfQoKIyAwNUMgwrcg5oGi5aSN5Lya6YeN5paw6L+b5YWlIHJldmlld++8jOS7mOi0ueWKqOS9nOS4jeiDveaUvuWcqCBpbnRlcnJ1cHQg5LmL5YmN44CCCmRlZiByZXZpZXcoc3RhdGUpOgogICAgZGVjaXNpb24gPSBpbnRlcnJ1cHQoeyJhc3NldCI6IHN0YXRlWyJhc3NldCJdLCAiZHVyYXRpb24iOiAzMH0pCiAgICByZXR1cm4geyJhcHByb3ZlZCI6IGRlY2lzaW9uIGlzIFRydWV9CgpkZWYgYnVpbGQoc3RvcmUpOgogICAgZ3JhcGggPSBTdGF0ZUdyYXBoKFZpZGVvKQogICAgZ3JhcGguYWRkX25vZGUoImNoZWNrIiwgbGFtYmRhIHM6IHsic3RhdHVzIjogbG9va3VwKHNbImFzc2V0Il0pfSkKICAgIGdyYXBoLmFkZF9ub2RlKCJtaXNzaW5nIiwgbGFtYmRhIHM6IHsicmVzdWx0IjogIuivt+ihpeWFhee0oOadkCJ9KQogICAgZ3JhcGguYWRkX25vZGUoInJldmlldyIsIHJldmlldykKICAgIGdyYXBoLmFkZF9ub2RlKCJjYW5jZWwiLCBsYW1iZGEgczogeyJyZXN1bHQiOiAi5bey5Y+W5raIIn0pCiAgICBncmFwaC5hZGRfbm9kZSgiZGlzcGF0Y2giLCBsYW1iZGEgczogeyJjbGlwcyI6IFtdfSkKICAgIGdyYXBoLmFkZF9ub2RlKCJwYXJ0MSIsIGxhbWJkYSBzOiB7ImNsaXBzIjogWygxLCAi5byA5Zy6IildfSkKICAgIGdyYXBoLmFkZF9ub2RlKCJwYXJ0MiIsIGxhbWJkYSBzOiB7ImNsaXBzIjogWygyLCAi57uT5bC+IildfSkKICAgIGdyYXBoLmFkZF9ub2RlKCJtZXJnZSIsIGpvaW4pCiAgICBncmFwaC5hZGRfZWRnZShTVEFSVCwgImNoZWNrIikKICAgIGdyYXBoLmFkZF9jb25kaXRpb25hbF9lZGdlcygiY2hlY2siLCByb3V0ZSwgWyJyZXZpZXciLCAibWlzc2luZyJdKQogICAgZ3JhcGguYWRkX2NvbmRpdGlvbmFsX2VkZ2VzKCJyZXZpZXciLCBsYW1iZGEgczogImRpc3BhdGNoIiBpZiBzWyJhcHByb3ZlZCJdIGVsc2UgImNhbmNlbCIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgWyJkaXNwYXRjaCIsICJjYW5jZWwiXSkKICAgIGZvciBub2RlIGluIFsicGFydDEiLCAicGFydDIiXToKICAgICAgICBncmFwaC5hZGRfZWRnZSgiZGlzcGF0Y2giLCBub2RlKQogICAgZ3JhcGguYWRkX2VkZ2UoWyJwYXJ0MSIsICJwYXJ0MiJdLCAibWVyZ2UiKQogICAgZm9yIG5vZGUgaW4gWyJtaXNzaW5nIiwgImNhbmNlbCIsICJtZXJnZSJdOgogICAgICAgIGdyYXBoLmFkZF9lZGdlKG5vZGUsIEVORCkKICAgIHJldHVybiBncmFwaC5jb21waWxlKGNoZWNrcG9pbnRlcj1zdG9yZSkKCmRlZiBydW4oZGIsIHRocmVhZCwgYXNzZXQsIGFjY2VwdCwgZXhwZWN0ZWQpOgogICAgY29uZmlnID0geyJjb25maWd1cmFibGUiOiB7InRocmVhZF9pZCI6IHRocmVhZH19CiAgICB3aXRoIFNxbGl0ZVNhdmVyLmZyb21fY29ubl9zdHJpbmcoZGIpIGFzIHN0b3JlOgogICAgICAgIHJlc3VsdCA9IGJ1aWxkKHN0b3JlKS5pbnZva2UoeyJhc3NldCI6IGFzc2V0fSwgY29uZmlnKQogICAgaWYgIl9faW50ZXJydXB0X18iIGluIHJlc3VsdDoKICAgICAgICBwcmludCgi5pqC5YGc77yM5pWw5o2u5bqT5bey5YWz6ZetIiwgcmVzdWx0WyJfX2ludGVycnVwdF9fIl0pCiAgICAgICAgIyDph43lu7rlm77lubbph43mlrDmiZPlvIDmlofku7bjgILlupTnlKjlupTpqozor4HlrqHmibnkurrlkozku7vliqHlvZLlsZ7jgIIKICAgICAgICB3aXRoIFNxbGl0ZVNhdmVyLmZyb21fY29ubl9zdHJpbmcoZGIpIGFzIHN0b3JlOgogICAgICAgICAgICByZXN1bHQgPSBidWlsZChzdG9yZSkuaW52b2tlKENvbW1hbmQocmVzdW1lPWFjY2VwdCksIGNvbmZpZykKICAgIHByaW50KHRocmVhZCwgcmVzdWx0WyJyZXN1bHQiXSkKICAgIGFzc2VydCByZXN1bHRbInJlc3VsdCJdID09IGV4cGVjdGVkCiAgICBpZiBleHBlY3RlZCAhPSAi5byA5Zy6ICsg57uT5bC+IjoKICAgICAgICBhc3NlcnQgbm90IHJlc3VsdC5nZXQoImNsaXBzIikKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICB3aXRoIFRlbXBvcmFyeURpcmVjdG9yeSgpIGFzIGZvbGRlcjoKICAgICAgICBkYiA9IHN0cihQYXRoKGZvbGRlcikgLyAibGVzc29uLmRiIikKICAgICAgICBydW4oZGIsICJ2MSIsICJ1bmtub3duIiwgVHJ1ZSwgIuivt+ihpeWFhee0oOadkCIpCiAgICAgICAgcnVuKGRiLCAidjIiLCAiYmFnLTAxIiwgRmFsc2UsICLlt7Llj5bmtogiKQogICAgICAgIHJ1bihkYiwgInYzIiwgImJhZy0wMSIsIFRydWUsICLlvIDlnLogKyDnu5PlsL4iKQogICAgICAgIGFzc2VydCBqb2luKHsiY2xpcHMiOiBbKDIsIkIiKSwoMSwiQSIpXX0pWyJyZXN1bHQiXSA9PSAiQSArIEIiCiAgICAgICAgcHJpbnQoIuS4ieadoei3r+W+hOWSjOS5seW6j+WQiOW5tuajgOafpeWdh+mAmui/h+OAgiIpCg==" download="video_agent.py">下载 video_agent.py ↓</a>
+ <pre>uv run --python 3.12 video_agent.py</pre>
+ <p>在控制台核对三次输出：请补充素材、已取消、开场 + 结尾。示例使用临时数据库，脚本退出后自动清理。实际测试版本为 LangChain 1.7.0、LangGraph 1.3.3。</p></details>`
+}
+function miniFlow(){
+ const saved=S.approvalLab==='paused'
+ return `<section class=lab id=lab><div class=tag>动手试 · 浏览器模拟</div><h2>${['跟踪一条素材查询','调试素材分支','恢复一条暂停的任务'][d-21]}</h2><p>${['先试 bag-01，然后改用不存在的编号。观察哪条消息改变了。','切换素材状态，检查页面走过哪些节点。','点击开始后刷新页面再回到这节课，确认审批仍在等待。浏览器只模拟检查点，不会收费。'][d-21]}</p>
+ <div id="viz"><div class=row>${d===21?'<button onclick="runMini(1)">查 bag-01</button><button onclick="runMini(2)">查 unknown</button>':d===22?'<button onclick="runMini(1)">素材齐全</button><button onclick="runMini(2)">缺少商品图</button>':'<button id=startFlow onclick="runMini(1)">启动 v3</button><button id=acceptFlow onclick="runMini(2)" disabled>批准</button><button id=rejectFlow onclick="runMini(3)" disabled>拒绝</button>'}</div><div id=flowResult aria-live=polite></div></div></section>`
+}
+function runMini(action){
+ let text='',note='',ok=action===1
+ if(d===21){
+  const asset=ok?'bag-01':'unknown',result=ok?'ready':'missing'
+  text='HumanMessage　查 '+asset+'\n↓\nAIMessage　find_asset('+asset+') · id=call-01\n↓\nToolMessage　'+result+' · tool_call_id=call-01\n↓\nAIMessage　已查询：'+result
+  note='两条消息通过 call-01 配对。'+(ok?'素材已就绪，下一步还需要用户批准。':'工具正常执行，但素材不存在。不能继续生成。')
+ }else if(d===22){
+  text='START → check → '+(ok?'review → 暂停':'missing → END')+'\n\n'+JSON.stringify({asset:ok?'bag-01':'unknown',status:ok?'ready':'missing'},null,2)
+  note=ok?'进入人工确认，尚未调用生成服务。':'提示补图。review 与渲染节点均未执行。'
+ }else{
+  if(action!==1&&S.approvalLab!=='paused')return
+  S.approvalLab=ok?'paused':'done';save()
+  $('#startFlow').disabled=ok;$('#acceptFlow').disabled=$('#rejectFlow').disabled=!ok
+  text='thread_id = v3　→　check　→　review\n'+(ok?'interrupt · 已保存，等待确认':action===2?'resume=True → dispatch\n　├ part2 结尾先完成\n　└ part1 开场后完成\nmerge → 开场 + 结尾 → END':'resume=False → cancel → END')
+  note=ok?'关闭页面后仍可回到 05C 继续。':action===2?'生成两段。到达顺序与播放顺序分开处理。':'生成任务数为 0。'
+ }
+ $('#flowResult').innerHTML='<pre>'+E(text)+'</pre><p>'+note+'</p>'
+}
+
+const deck=concepts.flatMap(([topic,q,a,follow],i)=>[[q,a],[guides[i][2],guides[i][3]],[D[i][8],follow]].map(([question,key],j)=>({id:3*i+j,i,j,topic,question,key})))
+let card=null,showKey=false,focusDay=d,viewMode=0,notice=''
+function initStudy(){
+ for(let name of ['box','master','drafts','coach','rubric','enrolled'])if(!S[name]||typeof S[name]!=='object'||Array.isArray(S[name]))S[name]={}
+ deck.forEach(({id})=>{const obj=S.box[id];if(obj&&(!Number.isFinite(obj.due)||!Number.isFinite(obj.gap)))delete S.box[id]})
+ D.forEach((_,i)=>{if(done(i)||S.q[i]!=null||S.c[i+'-0']||S.c[i+'-1']||S.wrong[i])enrol(i)})
+}
+function enrol(i){S.enrolled[i]=true;for(let id=3*i;id<3*i+3;id++)S.box[id]??={due:Date.now(),gap:0}}
+function weak(i,j=0){enrol(i);let v=S.box[3*i+j];v.due=Date.now();v.gap=0;v.weak=true;S.master[i+'-1']=false;save();menu()}
+function queue(){return deck.filter(c=>S.box[c.id]?.due<=Date.now()).sort((a,b)=>Number(!!S.box[b.id].weak)-Number(!!S.box[a.id].weak)||S.box[a.id].due-S.box[b.id].due)}
+const stamp=n=>new Date(n).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})
+function gap(id,g){let prev=S.box[id]?.gap||0;return [0,1,Math.max(3,Math.round(prev*2)),Math.max(7,Math.round(prev*3))][g]}
+function when(id,g){return g?gap(id,g)+' 天后':'10 分钟后'}
+function rate(g){
+ let id=card.id,k=gap(id,g),date=new Date()
+ if(k)date.setDate(date.getDate()+k);else date.setMinutes(date.getMinutes()+10)
+ S.box[id]={due:+date,gap:k,last:Date.now(),grade:g,weak:g<2,times:(S.box[id]?.times||0)+1}
+ S.master[card.i+'-1']=[0,1,2].every(j=>S.box[3*card.i+j].grade>=2&&!S.box[3*card.i+j].weak)
+ notice=card.topic+' · 下次复习 '+stamp(+date)
+ if(S.tutoring?.['card-'+id]){(S.cardHistory??=[]).push(S.tutoring['card-'+id]);delete S.tutoring['card-'+id];delete (S.followDraft||{})['card-'+id]}delete S.drafts[id];save();study()
+}
+function study(i){if(i!=null){enrol(i);notice=""}card=queue().find(c=>c.i===i)||queue()[0]||null;showKey=false;go(d,4)}
+function duePage(){
+ let q=queue(),up=deck.filter(c=>S.box[c.id]?.due>Date.now()).sort((a,b)=>S.box[a.id].due-S.box[b.id].due)
+ if(!card||!q.some(c=>c.id===card.id)){card=q[0];showKey=false}
+ let c=card,today=deck.filter(x=>new Date(S.box[x.id]?.last).toDateString()===new Date().toDateString()).length
+ return `<div class=tag>DAILY REVIEW　/　间隔复习</div><div class=split><h1>今日复习</h1><button class=outline onclick="go(d)">继续 Day ${num(d)} →</button></div>
+ <p>到期 <b>${q.length}</b> 张　·　今天已练 <b>${today}</b> 张　·　已加入 ${q.length+up.length} / 72 张</p>
+ ${notice?'<p class=good role=status>'+notice+'</p>':''}
+ ${c?`<section class="card recall"><div class=tag>DAY ${num(c.i)}　/　${c.topic}　·　${kinds[c.j]}${S.box[c.id].weak?'　·　优先巩固':''}</div><h2>${c.question}</h2>
+ <textarea id=recall placeholder="先口述，或写下你能记住的要点。评分后草稿会清空。" oninput="S.drafts[${c.id}]=this.value;save()">${E(S.drafts[c.id])}</textarea><div id=ai></div>
+ ${showKey?`<div class=thought><b>对照答案</b><p>${c.key}</p></div><h3>不看资料，你能想起多少？</h3><div class=ratings>${grades.map((x,g)=>`<button onclick="rate(${g})">${x}<small>${when(c.id,g)}</small></button>`).join('')}</div>`:'<button class=primary onclick="reveal()">查看答案</button>'}
+ <button onclick="go(${c.i})">回看这节课 ↗</button></section>`:`<section class=card><h2>${up.length?'当前复习已完成':'从正在学的课开始'}</h2><p>${up.length?'下次到期　'+stamp(S.box[up[0].id].due):'每课三张卡，分别练原理、案例和面试追问。答过测验或勾选学习任务的课会自动加入。'}</p>
+ ${!S.enrolled[d]?'<button class=primary onclick="study(d)">开始 Day '+num(d)+' 的三张卡</button>':''}<button onclick="go(d,5)">查看知识图谱 →</button></section>`}
+ ${Object.keys(S.wrong).some(i=>!S.q[i])?'<section class=card><b>待订正的随堂题</b>　<button class=outline onclick="go(d,2)">去错题本 →</button></section>':''}
+ <section class=card><h2>复习安排</h2><p>先处理薄弱卡片，答得越轻松，下次间隔越长。到期后打开本页即可复习，无需每天手动重排。</p>
+ ${[...q,...up].map(({i,id,j,topic})=>`<div class="split item"><span>Day ${num(i)}　${topic} · ${kinds[j]}</span>${S.box[id].due<=Date.now()?`<button onclick="chooseCard(${id})">现在复习</button>`:'<small>'+stamp(S.box[id].due)+'</small>'}</div>`).join('')||'还没有加入卡片。'}</section>${backup}`
+}
+function reveal(){showKey=true;$('article').innerHTML=duePage();showCoach()}
+function chooseCard(id){card=deck[id];showKey=false;go(d,4)}
+function ability(i,j){return S.master[i+'-'+j]??(j===0?!!S.c[i+'-0']:j===2?!!S.c[i+'-1']:false)}
+function tally(i){return dimensions.filter((_,j)=>ability(i,j)).length}
+function edge(i){return concepts[i][4].split(',').map(n=>+n-1).filter(x=>x>=0)}
+function node(i){return `<button class="outline topic" onclick="focusOn(${i})">${concepts[i][0]} <small>${tally(i)}/4</small></button>`}
+function focusOn(i){focusDay=i;go(d,5)}
+function mapPage(){
+ let i=focusDay,parents=edge(i),children=concepts.map((_,j)=>j).filter(j=>edge(j).includes(i))
+ return `<div class=tag>KNOWLEDGE　/　24 个核心主题</div><h1>知识图谱</h1><p>点一个主题，查看先修关系和后续应用。数字代表通过的自查项。</p>
+ <section class=card><div class=flowmap><div><small>先修知识</small>${parents.map(node).join('')||'<p>从这里开始</p>'}</div><b>→</b><div class=centerNode>DAY ${num(i)}<h2>${concepts[i][0]}</h2>${tally(i)} / 4</div><b>→</b><div><small>后续应用</small>${children.map(node).join('')||'<p>综合复盘</p>'}</div></div>
+ <p>${D[i][1]}</p><div class=row><button class=primary onclick="go(${i})">打开课程</button><button class=outline onclick="practiceMode(${i},0)">费曼讲解</button>${S.enrolled[i]?'<small>已加入复习</small>':'<button class=outline onclick="study('+i+')">加入复习</button>'}</div></section>
+ <section class=card><h2>掌握度自查</h2><p>理解、实作取自课程验收，可在此独立修正。回忆由三张卡最近一次均达到“基本掌握”自动点亮。面试完成三轮并自评通过后点亮。</p>
+ <div class=matrix><b>知识点</b>${dimensions.map(t=>'<small>'+t+'</small>').join('')}${concepts.map(([name],n)=>`<button class="${i===n?'active':''}" onclick="focusOn(${n})">${num(n)}　${name}</button>`+dimensions.map((k,j)=>[0,2].includes(j)?`<input type=checkbox aria-label="${name+k}" ${ability(n,j)?'checked':''} onchange="S.master['${n}-${j}']=this.checked;save();$('article').innerHTML=mapPage()">`:`<button title="${k}" onclick="${j===1?'study('+n+')':'practiceMode('+n+',1)'}">${ability(n,j)?'✓':'—'}</button>`).join('')).join('')}</div></section>${backup}`
+}
+let coachDay=d,round=0,checked=false
+function practiceMode(i,m,r=0){coachDay=i;viewMode=m;round=r;checked=false;go(d,6)}
+function smartPick(){
+ let pool=concepts.map((_,i)=>i).filter(i=>S.enrolled[i]||i===d)
+ let score=i=>tally(i)-deck.filter(c=>c.i===i&&S.box[c.id]?.weak).length
+ let best=Math.min(...pool.map(score)),pick=pool.filter(i=>score(i)===best)
+ practiceMode(pick[Math.floor(Math.random()*pick.length)],1)
+}
+function promptSet(i){
+ let [topic,q,a,follow]=concepts[i],g=guides[i]
+ if(!viewMode)return ['请把「'+topic+'」讲给一位前端新人听。它解决什么问题？用一个例子讲清过程，最后指出一个局限。',a+'　例题对照：'+g[3]]
+ if(i===12)return [
+ ['两段视频要用同一位创作者和同一个商品，你会怎样管理参考素材？','用稳定 ID、角色及来源关系追踪素材。提交前校验身份、主体覆盖和数组下标，成片后检查跨段一致性。'],
+ ['如果第二段先生成成功，第一段轮询失败，你怎么交付？','保留已完成片段和任务 ID，区分轮询失败与生成失败。核实原任务，避免盲目重提。完整后按编号合并，未完成时说明部分失败。'],
+ ['服务端可能已扣费，但客户端没收到任务 ID。你如何恢复？','提交前持久化意图和版本。按幂等键查询或对账；若服务端不支持则保持未知状态并人工核实。用响应丢失测试检查是否重复扣费。']][round]
+ return [[q,a],[g[2],g[3]],[D[i][8],follow]][round]
+}
+function coachKey(){return coachDay+'-'+viewMode+'-'+round}
+function checkTalk(){checked=true;$('article').innerHTML=talk();showCoach();$('#feedback').scrollIntoView({block:'nearest'})}
+function rateTalk(ok){
+ let i=coachDay
+ S.rubric[coachKey()]=ok
+ if(!ok){weak(i,viewMode?round:0);if(i===12&&viewMode&&round>0)weak(12+round,round===1?0:1)}
+ if(viewMode)S.master[i+'-3']=[0,1,2].every(r=>S.rubric[i+'-1-'+r]===true)
+ else S.master[i+'-0']=ok
+ save();if(viewMode&&round<2)practiceMode(i,1,round+1);else{checked=false;go(d,6)}
+}
+function editTalk(el){
+ let k=coachKey();S.coach[k]=el.value
+ if(S.rubric[k]!=null){delete S.rubric[k];if(viewMode)S.master[coachDay+'-3']=false}if(checked){checked=false;$('#feedback')?.remove()}
+ save()
+}
+function talk(){
+ let i=coachDay,m=viewMode,k=coachKey(),[q,a]=promptSet(i),topic=concepts[i][0],value=S.coach[k]||''
+ let rub=m?['先回答问题，说明我的职责范围','用代码、数据或测试验证结论','指出失败场景和取舍']:['用自己的话讲清核心机制','举出一个具体的输入和输出','指出适用边界或反例']
+ return `<div class=tag>REHEARSAL　/　开口练习</div><h1>表达训练</h1>
+ <div class=row><button class="${m?'':'active'}" onclick="practiceMode(coachDay,0)">费曼讲解</button><button class="${m?'active':''}" onclick="practiceMode(coachDay,1)">模拟面试</button><button class=outline onclick="smartPick()">抽取薄弱题</button><button class=outline onclick="practiceMode(12,1)">视频项目三连问</button></div>
+ <section class=card><select aria-label="选择训练主题" onchange="practiceMode(+this.value,viewMode)">${concepts.map(([name],n)=>'<option value='+n+' '+(n===i?'selected':'')+'>Day '+num(n)+' · '+name+'</option>').join('')}</select>
+ ${m?'<div class=row style="margin:16px 0">'+['开场','追问','深入'].map((x,j)=>'<button class="'+(round===j?'active':'')+'" onclick="practiceMode(coachDay,1,'+j+')">'+x+(S.rubric[i+'-1-'+j]==null?'':S.rubric[i+'-1-'+j]?' ✓':' · 再练')+'</button>').join('')+'</div>':'<p>先尝试脱稿讲 90 秒，再记下你刚才的说法。</p>'}
+ <h2>${q}</h2><textarea id=voice rows=5 placeholder="记录回答或口述提纲。使用个人实验时说明测试范围，不粘贴公司敏感信息。" oninput="editTalk(this)">${E(value)}</textarea>
+ <div id=ai></div><button class=outline onclick="checkTalk()">本地对照与自评</button>
+ ${checked?`<div id=feedback><div class=thought><b>参考思路</b><p>${a}</p></div><p>逐项检查刚才的表述，没把握的部分留给下次复习。</p>${rub.map(x=>'<label class=check><input type=checkbox onchange="testRubric()">'+x+'</label>').join('')}<button class=outline onclick="rateTalk(false)">还不熟，加入复习</button><button id=pass disabled class=primary onclick="rateTalk(true)">${m&&round<2?'通过并继续追问':'自评通过'}</button></div>`:S.rubric[k]!=null?'<div class=thought>'+(S.rubric[k]?'本题已通过自查':'已加入复习，稍后再试')+'</div>':''}
+ </section>
+ ${historyPage()}<section class=card><h2>训练复盘</h2><p>优先补上你在讲解和面试中标记为不熟的题目。</p>${concepts.map(([name],n)=>{let issues=['讲解','开场','追问','深入'].filter((_,j)=>S.rubric[n+(j?'-1-'+(j-1):'-0-0')]===false);return issues.length?'<div class="split item"><b>'+name+'</b><span>'+issues.join('、')+'</span><button onclick="go('+n+')">回看原理 →</button></div>':''}).join('')||'<small>暂无标记。完成自评后，薄弱项会显示在这里。</small>'}</section>${backup}`
+}
+function testRubric(){$('#pass').disabled=$('#feedback').querySelectorAll('input:checked').length!==3}
+function banner(){let n=queue().length;return '<div class="studybar row"><button onclick="study(d)">'+(S.enrolled[d]?'今日复习 · '+n:'加入本课复习')+'</button><button onclick="practiceMode(d,0)">费曼讲解</button><button onclick="practiceMode(d,1)">模拟面试</button></div>'}
+initStudy()
+setInterval(()=>{if(page===4&&!card&&queue().length)study();let el=$('#duecount');if(el)el.textContent=queue().length},30000)
+
+function taskChange(i){if(i<2){if(S.c[d+'-'+i])enrol(d);S.master[d+'-'+2*i]=!!S.c[d+'-'+i]}}
+function openTab(i){if(i===4){notice='';study()}else if(i===5)focusOn(d);else if(i===6)practiceMode(d,0);else go(d,i)}
+function startCourse(){
+ const unit=['#05A','#05B','#05C'].indexOf(location.hash.toUpperCase())
+ if(unit>=0){history.replaceState(null,'','/');go(21+unit)}
+ else go(d,queue().length ? 4 : 0)
+}
+startCourse();migrate()
+addEventListener('hashchange',()=>{if(/^#05[abc]$/i.test(location.hash))startCourse()})
+</script><link rel="stylesheet" href="/palace.css"><script src="/palace.js"></script><script src="/assistant.js"></script></html>

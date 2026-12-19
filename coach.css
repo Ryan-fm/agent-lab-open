@@ -1,0 +1,27 @@
+#ai{background:#f7f8ff;border:1px solid #d9dff7;padding:18px;border-radius:15px;margin:10px 0 22px;overflow-wrap:anywhere}
+#ai .bot{color:#4449b4}#ai .split{margin-bottom:10px}#ai small{display:block;line-height:1.65;margin-top:8px}
+#aiStatus{font-size:14px;margin-top:8px}
+#ai h3{margin:10px 0 4px;font-size:15px}
+#ai .grade p,.mine{white-space:pre-wrap;overflow-wrap:anywhere}
+.mine{background:white;border-left:3px solid #8992d9;padding:10px;margin-top:10px}
+.follow{background:#e6f4f0;padding:14px;border-radius:10px;margin:10px 0 14px;color:#10534b}
+.points{display:flex;flex-wrap:wrap;gap:6px}.points span{background:#e5e9ff;color:#3a4389;padding:4px 10px;border-radius:8px;font-size:14px}
+.notice{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:22;background:#193456;color:#fff}
+textarea[readonly]{background:#f3f5f8}#ai .primary:disabled{cursor:wait}
+#questionList{display:grid;gap:6px;margin:6px 0 16px;scroll-margin-top:20px}
+#questionList button{display:grid;grid-template-columns:24px 1fr auto;gap:6px;align-items:center;text-align:left;border:1px solid #d1e8e2;background:#fff;color:#253d46;font-size:14px;line-height:1.6;padding:10px}
+#questionList button:hover{border-color:#4fa28d}
+#questionList button[aria-pressed=true]{border-color:#16836c;background:#f4fffc;box-shadow:inset 3px 0 #16836c;font-weight:600}
+#questionList button span:first-child,#questionList em{font:inherit;color:#257260;font-size:12px}
+#questionList button:last-child{background:transparent}
+.follow .grade{border-color:#c6dfd8}
+@media(max-width:550px){#ai{padding:10px}.follow{padding:9px}#questionList button{grid-template-columns:19px 1fr auto;padding:8px;font-size:13px}}
+.sampleAnswer{margin:12px 0 16px;padding:0 14px 2px;border:1px solid #ced9f5;border-radius:12px;background:#fff;color:#243049;overflow-wrap:anywhere}
+.sampleAnswer>summary{padding:12px 0;font-weight:650;color:#404bae;line-height:1.65}
+.sampleAnswer[open]>summary{border-bottom:1px solid #e6e9f7;margin-bottom:12px}
+.sampleAnswer .sampleScript{font-size:15px;line-height:1.95;margin:10px 0 14px;color:#223147;user-select:text}
+.keyIdeas{padding:10px 13px;border-radius:9px;background:#f0f4ff;color:#344795;font-size:14px}
+.keyIdeas p{margin:3px 0;color:#34456e}.sampleAnswer .promptHint{color:#805218;font-size:13px;margin:8px 0}
+.sampleAnswer .compareMine{margin:6px 0;border:0;font-size:14px}
+.sampleAnswer .mine{white-space:pre-wrap;margin-bottom:4px}
+@media(max-width:540px){.sampleAnswer{padding:0 10px 2px}.sampleAnswer .sampleScript{font-size:14px}}

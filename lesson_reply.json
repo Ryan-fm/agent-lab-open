@@ -1,0 +1,1 @@
+{"type":"object","properties":{"reply":{"type":"string"},"category":{"type":"string","enum":["无","个人档案","知识库","易错点","项目经验","面试训练"]},"suggestion":{"type":"string"}},"required":["reply","category","suggestion"],"additionalProperties":false}

@@ -1,0 +1,33 @@
+:root{--chatWidth:clamp(332px,27vw,420px)}
+.askLauncher,.askPop,.pickHint{position:fixed;z-index:42;background:#444bd2;color:white;box-shadow:0 6px 24px #22267636;border-radius:22px;font-size:14px;font-weight:600}
+.askLauncher{right:22px;bottom:22px;padding:11px 20px}.askLauncher:hover,.askPop:hover,.pickHint:hover{background:#3136ae;color:white}
+.pickHint{left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap}.askPop{z-index:49;padding:6px 14px}
+.askPanel{display:none;position:fixed;inset:0 0 0 auto;background:white;z-index:40;width:min(100vw,var(--chatWidth));box-shadow:-5px 0 24px #1427480d;border-left:1px solid #e1e4ef;flex-direction:column;font-size:14px}
+.withChat .askPanel{display:flex}.withChat .askLauncher,.picking .askLauncher{display:none}
+.askTop,.askInput>div,#refText{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.askTop{padding:15px 15px 0}.askTop strong{color:#343cbd;font-size:17px;margin-right:auto}.askTop button,#refText button{font-size:13px;color:#626b81;padding:3px 7px}#hideChat,#refText button{font-size:22px}
+#scope{padding:0 18px 14px;color:#798199;font-size:12px;border-bottom:1px solid #ebeef5}
+#chatLog{padding:18px;flex:1;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+.askQuick{color:#4145bb;text-align:left;padding:12px 14px;background:#f1f3ff}
+#chatLog blockquote,#refText{margin:6px 0 10px;padding:7px 10px;border-left:3px solid #878bee;background:#f1f3fb;font-size:13px;color:#57627d;border-radius:0 8px 8px 0}
+#chatLog blockquote,#refText span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line}
+#refText:empty{display:none}.askMine{margin:8px 0 16px auto;max-width:94%;width:fit-content;background:#ebedff;color:#373e9a;padding:10px 12px;border-radius:12px 12px 2px 12px;white-space:pre-wrap}
+.askReply{white-space:pre-wrap;line-height:1.85;margin-bottom:22px}.askReply pre{font-size:13px}
+#askForm{padding:14px;background:white;border-top:1px solid #e7e9ef}
+#askForm small{display:block;font-size:11px;margin-top:5px;color:#737e92}
+.askInput{border:1px solid #ccd1e3;padding:8px;border-radius:15px}.askInput:focus-within{border-color:#555adb;box-shadow:0 0 0 3px #5858de11}
+.askInput textarea{display:block;resize:vertical;min-height:60px;max-height:22vh;border:none;outline:none;padding:5px;font-size:14px;line-height:1.6}
+.askInput button{font-size:13px;padding:6px 12px}#pick,.thinking{color:#4a50bc}
+button.explain,.lab button.explain{display:inline-block;vertical-align:middle;font-size:12px;line-height:1.6;margin-left:9px;padding:3px 9px;border-radius:15px;background:#eeefff;color:#454ac1;border:none}
+button.explain:hover,.lab button.explain:hover{color:#fff;background:#5259dc}
+.askFocus,.pointed{outline:2px solid #999ef3;outline-offset:3px;border-radius:6px}.picking article *{cursor:crosshair}
+@media(min-width:1041px){.withChat .rail{visibility:hidden}.withChat .study{grid-template-columns:minmax(0,1fr) calc(var(--chatWidth) - 2vw)}
+.withChat article:not(:has(.study)),.withChat header{margin-right:var(--chatWidth)}.withChat header .desktop{display:none}.withChat #frame.floating{right:calc(var(--chatWidth) + 8px)}}
+@media(max-width:1040px){.askPanel{box-shadow:0 0 0 110vw #10193738}.askLauncher{right:14px;bottom:14px}}
+@media(max-width:560px){.askPanel{width:100%;top:auto;height:78dvh;border-radius:18px 18px 0 0}.askTop{padding-top:6px}#scope{padding-bottom:6px}#askForm{padding:9px}.askInput textarea{min-height:43px}}
+.askReply .askSnippet{margin:10px 0;overflow:hidden;border-radius:10px;background:#172436;color:#e1eaff}
+.askCodeBar{display:flex;align-items:center;justify-content:space-between;padding:5px 12px;font:12px monospace;background:#24364e;color:#cfe4fe}
+.askCodeBar button{padding:5px 7px;color:#99ebd5;font-size:12px;flex-shrink:0}
+.askCodeBar button:hover{color:#fff;background:#364a62}
+.askReply .askSnippet pre{margin:0;white-space:pre;overflow-x:auto;overflow-wrap:normal;background:transparent;color:inherit;tab-size:4;padding:12px;font:13px/1.7 ui-monospace,monospace}
+.askReply code{background:#edf1fa;color:#414aae;padding:1px 3px;border-radius:4px}
