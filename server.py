@@ -6,6 +6,7 @@ if not STUDY:
     from learning_graph import execute, palace
     from memory import identifier
 import traceback
+from progress import sync
 import json, secrets, threading, webbrowser, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from tutor import ROOT, prepare, assess, prepare_chat, explain
@@ -38,12 +39,13 @@ class Handler(BaseHTTPRequestHandler):
         if not host_allowed(self): return self.send(403,{})
         if self.path in ('/','/index.html'):
             html=(ROOT/'index.html').read_text().replace('AGENTLAB_SESSION_TOKEN',TOKEN)
+            html=html.replace("SEED_PROGRESS",json.dumps(sync(),allow_nan=False).replace("<",r"\u003c"))
             if STUDY:
                 html=html.replace('<main>', '<main><div class="thought">云端课程模式 · 可以学习、答题和复习。AI 和记忆数据库尚未启用。</div>').replace('<script src="/assistant.js"></script>', '')
             if INCOMING.is_file():
                 html=html.replace('</html>','<script src="/migration.js"></script></html>')
             return self.send(200,html.encode(),'text/html')
-        if self.path in ('/coach.js','/coach.css','/assistant.css','/assistant.js','/palace.js','/palace.css','/migration.js'):
+        if self.path in ('/coach.js','/coach.css','/assistant.css','/assistant.js','/palace.js','/palace.css','/migration.js','/progress.js'):
             return self.send(200,(ROOT/self.path[1:]).read_bytes(),'text/javascript' if self.path.endswith('.js') else 'text/css')
         if self.path=='/health': return self.send(200,{'app':'agentlab-codex','workflow':'study' if STUDY else 'langgraph'})
         self.send(404,{})
@@ -67,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
             traceback.print_exc()
             emit({"error":"工作流执行失败，请查看运行记录并重试。"})
     def do_POST(self):
-        if self.path not in ('/grade','/ask','/run','/palace','/incoming','/imported') or not host_allowed(self) or self.headers.get('Origin')!=URL or self.headers.get('X-AgentLab')!=TOKEN:
+        if self.path not in ('/grade','/ask','/run','/palace','/incoming','/imported','/progress') or not host_allowed(self) or self.headers.get('Origin')!=URL or self.headers.get('X-AgentLab')!=TOKEN:
             return self.send(403,{'error':'会话已更新，请刷新页面。'})
         try:
             self.connection.settimeout(8)
@@ -76,6 +78,8 @@ class Handler(BaseHTTPRequestHandler):
             chat=self.path=="/ask"
             parse=prepare_chat if chat else prepare
             raw=json.loads(self.rfile.read(size))
+            if self.path=='/progress':
+                return self.send(200,sync(raw))
             if self.path in ('/incoming','/imported'):
                 if not INCOMING.is_file():return self.send(404,{})
                 payload=json.loads(INCOMING.read_text())
