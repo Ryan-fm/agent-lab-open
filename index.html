@@ -180,7 +180,7 @@ $('#plot').innerHTML='<div class=split><small>损失曲线 · 纵轴自动缩放
 function flow(i){
 let video=i===4,lines=video?['提交两个 15 秒片段','第二段先完成，保留片段编号',mode===1?'第一段轮询失败':'第一段完成，按编号排序 1 → 2',mode===1?'报告失败，尝试保存已完成的第二段':mode===2?'合并失败，停止，保留片段信息':'合并成功，保存 30 秒成片']:['用户想查询自己的订单 A01','模型请求 lookup_order，调用 ID 为 c1',mode?'归属校验失败，拒绝访问':'应用校验参数、用户身份与订单归属',mode?'结束，不调用查询工具':'工具返回已发货，按 c1 回填并生成答复']
 $('#viz').innerHTML='<h2>'+(video?'乱序完成的两个片段':'工具调用与权限校验')+'</h2><select aria-label=模拟情形 onchange="mode=+this.value;step=0;flow('+i+')">'+(video?['正常','轮询失败','合并失败']:['正常','无权限']).map((v,j)=>'<option value='+j+' '+(mode===j?'selected':'')+'>'+v+'</option>').join('')+'</select><ol>'+lines.map((v,j)=>'<li style="color:'+(j<=step?'#79ead3':'#a4aec0')+'">'+(j<=step?v:'等待执行')+'</li>').join('')+'</ol><button class=primary onclick="step=(step+1)%4;flow('+i+')">'+(step===3?'重新开始':'下一步 →')+'</button>　<small>本地模拟，无外部调用</small>'}
-const backup='<details><summary>进度备份与迁移</summary><p>分享版只含当前章节、学习勾选、测验正误和复习状态。个人版还含笔记、求职记录与评分，请勿转发。两者均不包含服务器数据库。导入会替换当前进度，请先备份。</p><button class=primary onclick="dump(true)">导出分享版进度</button><button class=outline onclick="dump()">导出个人版 JSON</button><br><label>导入进度 <input type=file accept=".json" onchange="restore(this)"></label></details>'
+const backup='<details><summary>进度备份与迁移</summary><p>分享版只含当前章节、学习勾选、测验正误和复习状态。个人版还含笔记、求职记录与评分，请勿转发。两者均不包含服务器数据库。分享版导入只合并进度，保留本机私人记录。个人版导入前请先备份。</p><button class=primary onclick="dump(true)">导出分享版进度</button><button class=outline onclick="dump()">导出个人版 JSON</button><br><label>导入进度 <input type=file accept=".json" onchange="restore(this)"></label></details>'
 function shareProgress(){
  const data={d:Number.isInteger(S.d)?S.d:0,notes:{},jobs:[],box:{}}
  for(const k of ['c','q','wrong','master','enrolled']){
@@ -199,7 +199,33 @@ function dump(share=false){
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-async function restore(el){if(!el.files.length)return;try{let o=JSON.parse(await el.files[0].text());if(!D[o.d]||!Number.isInteger(o.d)||!['c','q','wrong','notes'].every(k=>o[k]&&typeof o[k]==='object')||!Array.isArray(o.jobs)||o.jobs.some(j=>!Array.isArray(j))||Object.keys(o.wrong).some(k=>!/^\d+$/.test(k)||!D[k]))throw Error();if(confirm('确认用备份替换当前进度？')){S=o;initStudy();card=null;notice="";go(o.d,queue().length?4:0)}}catch{alert('无法读取，请使用本课程导出的 JSON')}}
+function applyProgress(localState,incoming){
+ const maps=['c','q','wrong','master','enrolled','box']
+ const merged={...localState,d:incoming.d}
+ if(!Number.isInteger(incoming.d)||incoming.d<0||incoming.d>=D.length)throw Error('课程版本不匹配')
+ for(const k of maps){
+  merged[k]={...(localState[k]||{})}
+  for(const [id,val] of Object.entries(incoming[k]||{})){
+   if(!/^\d+(-\d+)?$/.test(id))throw Error('无效编号')
+   if(k==='box'){
+    if(!deck[+id]||!Number.isFinite(val?.due)||!Number.isFinite(val?.gap))throw Error('复习记录无效')
+    const prev=merged.box[id]
+    if((prev?.last||0)>(val.last||0))continue
+    merged.box[id]=Object.fromEntries(Object.entries(val).filter(([name,v])=>['due','gap','weak','last','grade','times'].includes(name)&&(Number.isFinite(v)||typeof v==='boolean')))
+   }else{
+    if(typeof val!=='boolean'&&val!==0&&val!==1)throw Error('无效进度')
+    merged[k][id]=val
+   }
+  }
+ }
+ return merged
+}
+function isShareFile(o){
+ return o&&Array.isArray(o.jobs)&&!o.jobs.length&&o.notes&&!Object.keys(o.notes).length&&
+ Object.keys(o).every(k=>['d','notes','jobs','c','q','wrong','master','enrolled','box'].includes(k))
+}
+
+async function restore(el){if(!el.files.length)return;try{let o=JSON.parse(await el.files[0].text());if(!D[o.d]||!Number.isInteger(o.d)||!['c','q','wrong','notes'].every(k=>o[k]&&typeof o[k]==='object')||!Array.isArray(o.jobs)||o.jobs.some(j=>!Array.isArray(j))||Object.keys(o.wrong).some(k=>!/^\d+$/.test(k)||!D[k]))throw Error();const partial=isShareFile(o);if(confirm(partial?'合并学习进度？相同题目采用导入值，复习卡保留最近练习。本机笔记、评分、求职记录和聊天不变。':'个人版将替换当前学习记录，确认继续？')){S=partial?applyProgress(S,o):o;initStudy();card=null;notice="";go(o.d,queue().length?4:0)}}catch{alert('无法读取，请使用本课程导出的 JSON')}}
 function jobs(){return '<h1>求职记录</h1><p>AI 全栈 / Agent 应用 / 多模态</p><div class=card><h3>项目讲述边界</h3>你的项目　用实际提交说明改动与验证方法。<br>Video Skill　说明参与程度，单独演示个人复现。<br>框架学习　区分架构阅读和本人交付。</div><form class=row onsubmit="event.preventDefault();S.jobs.push([this.role.value,this.memo.value,0]);save();go(d,3)"><input required name=role placeholder="公司 · 岗位"><input name=memo placeholder="要求 / 跟进日期"><button class=primary>添加记录</button></form><div id=jobs>'+S.jobs.map(([r,m,s],j)=>'<div class="card split"><div><b>'+E(r)+'</b><p>'+E(m)+'</p></div><select aria-label=进度 onchange="S.jobs['+j+'][2]=+this.value;save()">'+['待投递','已投递','面试中','Offer','结束'].map((v,k)=>'<option value='+k+' '+(k===s?'selected':'')+'>'+v+'</option>').join('')+'</select><button onclick="if(confirm(\'删除这条记录？\')){S.jobs.splice('+j+',1);go(d,3)}">删除</button></div>').join('')+'</div><p>仅保存在本机浏览器，不发送申请。</p>'+backup}
 const concepts=[["梯度下降", "不看公式，解释一个权重为什么要减去学习率乘梯度。", "梯度指向局部上升最快的方向。取反方向的小步通常会下降，过大则可能越过最低点。", "平方损失对 w₂ 的偏导含 x₂。若它恒为零，数据项对这个权重没有学习信号；正则项仍可能改变它。", "0"], ["Q、K、V", "为什么有了 Q 和 K 还需要 V？", "Q 和 K 决定每项的混合比例，V 承载被读取的内容。维持 Q、K 不变而替换 V，权重不变，输出通常会改变。", "先屏蔽再做 Softmax，才会在可见项上归一化。若事后直接置零而不重新归一化，剩余权重和通常小于 1。", "1"], ["KV Cache", "为什么自回归推理通常不缓存旧 Q？", "本轮用新位置的 Q 查询所有可见位置的 K、V。旧位置的 Q 已经完成对应输出的计算。", "标准全注意力且批量和精度不变时，缓存按位置累积，长度翻倍约占两倍空间；滑动窗口有上限。", "2"], ["流式解码", "同一条消息跨两个 chunk，前端如何恢复？", "用同一个解码器增量解码字节，缓冲未完成的行，按协议切分后再解析，结束时处理尾部。", "取决于后端。请求内任务可以响应断开而取消，独立队列中的任务仍会执行，需要单独取消或重连查询。", "3"], ["工具调用", "模型返回一次工具请求之后，应用要做什么？", "检查工具名、参数、资源权限和必要的确认，执行受控工具，保留调用 ID 回填结果，再决定继续或停止。", "按调用 ID 关联请求与结果，按协议需要的顺序发送。检查重复、遗漏和未知 ID，不能假设完成顺序。", "3,4"], ["Agno 会话", "怎样验证两个用户的对话不会串线？", "用两个独立身份交替发起请求，在每轮放不同标记，核查会话键、存储查询和最终回复。", "账号归属、授权和业务事务由应用负责。框架可管理配置过的会话历史，但仍要检查持久化与隔离配置。", "5"], ["阶段产物", "为什么要对建站中间文件单独验收？", "模型的完成标记不能保证文件存在、字段齐全或属于本轮。验证运行 ID、结构和引用后才启动后续阶段。", "用租户和运行 ID 隔离目录，在独立临时文件生成后原子替换。多个并发发布还需要版本检查。", "6"], ["上下文选择", "压缩长对话时哪些内容必须保留？", "保留原始约束、已确认版本、素材 ID、关键工具结果及待处理事项，用引用代替冗长日志。", "先提取互相独立的约束。兼容时组合规则，冲突时按已知优先级处理，仍有关键歧义再询问。", "2,6"], ["Skill 设计", "一条视频 Skill 应该把哪些工作交给脚本？", "模型适合创意和判断。总时长、素材存在性、价格授权和提交前校验适合由可测试的程序执行。", "保留未改变的素材和确认记录；沿引用关系标记受影响的分镜、音频及合并结果，再验证衔接。", "8"], ["检索与重排", "答案不在候选列表里，重排能补救吗？", "只对原候选排序不能引入遗漏文档。先核查切分、索引、过滤与召回，再评估重排。", "不同模型的向量空间或维度可能不同。用匹配模型重新编码并验证新索引，再切换查询流量。", "2,8"], ["MCP", "服务公布某个工具，是否代表模型可以执行？", "发现只提供名称和输入说明。应用要按用户权限筛选，服务端也必须验证请求。", "设置总预算与取消机制。只在语义安全时有限重试；有副作用且受理未知时先查原状态。", "5,9"], ["视频理解", "为什么逐帧看起来正确，视频依然可能有问题？", "帧内主体相符不代表跨帧连贯。物体位置、身份、运动方向、口型可能突然跳变。", "可能漏掉短暂闪烁和转场。先粗扫，再对边界与高速动作加密采样，抽取整段人工复核。", "2"], ["素材依赖图", "怎样区别循环依赖和重复使用同一素材？", "DFS 回到访问中的节点才构成环。已完成节点可复用，两个分镜共享一张商品图很正常。", "共享身份和场景参考，约定前段结束姿态与后段起始动作。需要严格接帧时使用尾帧串行生成，并验收边界。", "9,12"], ["片段并发", "片段 B 先完成，怎样避免把它放到开头？", "按稳定片段编号收集，检查编号完整且无重复，再按编号排序合并。", "单进程线程池不限制全部实例。用统一队列、供应商并发配额和用户限额控制提交，持续监控队列等待。", "13"], ["请求幂等", "生成超时后为什么不能换一个 ID 直接重发？", "超时无法证明服务没有受理。保留原意图标识，查询或按服务端支持的幂等协议继续，避免重复扣费。", "持久化远端任务 ID、业务版本和已知状态。恢复时按 ID 查询，设置截止时间与退避，核对返回身份后处理终态。", "14"], ["工作流编排", "什么时候值得让多个 Agent 协作？", "子任务有相对独立的上下文、工具或判断目标时可分工。输入输出明确的确定性步骤优先用函数实现。", "增加调度轮次、上下文传递成本、错误传播和追踪难度。与固定工作流用相同评测集对比。", "7,14"], ["重试预算", "三层调用各最多尝试三次，最坏调用底层多少次？", "最多 27 次。统一截止时间，尽量只由一层负责有限重试，使用退避和抖动。", "参数或权限错误、预算已耗尽、备用路径不支持必要能力时停止。副作用状态未知时转入核实。", "15,16"], ["任务评测", "如何验证“改标题但不要发布”成功？", "回读保存后的标题，比较发布状态，检查轨迹是否有越权动作。回复文本本身不足以证明成功。", "划分开发集与保留集，限制检索可见范围，不把标准答案送进被测输入，记录案例版本并检查近重复。", "10,11,16"], ["任务恢复", "断线重连后怎样避免进度重复和跳步？", "按任务版本与事件序号去重，检测缺口后补读，或刷新权威快照并从新游标继续。", "领取任务时记录持有者和到期时间，定期续租；超时回收后用版本令牌阻止旧执行者提交，外部写入仍需幂等。", "4,15,17"], ["项目复盘", "如何证明你对视频工作流的理解？", "区分团队实现、个人参与和独立复现。展示可复验输入、故障注入、实际观察和未验证的边界。", "选一个能指出改动位置的例子，说明个人范围、可选方案、验证方法和局限。仅阅读的部分明确说明。", "18,19"], ["容量估算", "每秒到达 2 个任务，平均停留 45 秒，稳定时系统内平均有多少任务？", "按平均到达率乘平均停留时间，约 90 个，包括排队和执行。系统持续过载时不能套用稳态估算。", "先独立复现，再说明为什么旧答案会失败，给出最小反例和通过条件，最后换一个输入复测。", "20"]], dimensions=['理解','回忆','实作','面试'], kinds=['原理','案例','追问'], grades=['完全忘记','有点困难','基本掌握','非常简单']
 const pathOrder=[0,1,2,3,4,21,22,23,...Array.from({length:16},(_,i)=>i+5)]
